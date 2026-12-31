@@ -1,91 +1,100 @@
-# Portafolio de Johan
+# Portafolio de Johan Lopez · Software
 
-Sitio web personal para presentar **trayectoria, proyectos y conocimientos**.
-Está hecho a mano con **HTML, CSS y un poco de JavaScript**: sin frameworks,
-sin instalación de dependencias y sin paso de compilación.
+Portafolio web personal de **Johan Lopez** (desarrollador web full-stack en Morelia, México).
+Está hecho a mano con **HTML, CSS y JavaScript puros**: sin frameworks, sin dependencias y sin paso de compilación.
 
-## Cómo verlo
+La identidad visual (azul acero `#286cb0`, azul vivo `#4c88f0`, tinta `#04142c`, diagonales geométricas, logo de monitor con nodos y flujo `Plan → Design → Develop → Launch`) está inspirada directamente en el banner de LinkedIn de Johan, usando la fuente normal del sistema.
 
-Con Laragon iniciado, abre una de estas direcciones:
+## Cómo verlo en local
+
+Con Laragon iniciado, abre:
 
 - <http://localhost/johanPortfolio/>
 - <http://johanportfolio.test> (si Laragon creó el host automáticamente)
 
-También puedes hacer doble clic en `index.html` y abrirlo directamente en el
-navegador; no usa funciones que requieran un servidor.
+O haz **doble clic en `index.html`**: también funciona directamente con `file://` sin servidor.
 
-## Estructura de archivos
+## Estructura del proyecto
 
-```
+```text
 johanPortfolio/
-├── index.html          ← Todo el contenido y la estructura
+├── index.html                     ← Contenido visible (una página con 5 secciones)
 ├── css/
-│   └── styles.css      ← Todos los estilos (colores al inicio)
+│   └── styles.css                 ← Estilos y paleta (variables :root al inicio y modo oscuro)
 ├── js/
-│   └── main.js         ← Menú móvil, año automático y sección activa
+│   └── main.js                    ← Menú móvil, año automático y sección activa (scroll-spy)
 ├── assets/
-│   └── favicon.svg     ← Icono de la pestaña (la "J")
-└── README.md
+│   └── favicon.svg                ← Icono de pestaña (monitor con nodos azul)
+├── scripts/
+│   ├── verify-html.mjs            ← Verificador de integridad HTML/CSS (CLI sin dependencias)
+│   └── lib/
+│       ├── checks.mjs             ← Reglas puras de validación
+│       └── contrast.mjs           ← Cálculo de contraste WCAG AA
+├── tests/
+│   ├── htmlIntegrity.test.mjs     ← Tests de enlaces, privacidad y estructura
+│   └── designTokens.test.mjs      ← Tests de contraste WCAG y paleta de marca
+├── .github/workflows/
+│   └── portfolio-ci.yml           ← CI bloqueante en GitHub Actions (Portfolio CI)
+├── package.json                   ← Solo scripts (0 dependencias: no hace falta npm install)
+├── AGENTS.md                      ← Manual detallado y reglas para agentes de IA (léelo al editar)
+└── README.md                      ← Esta guía
 ```
 
-## Cómo actualizar el contenido
+## Verificación y pruebas automáticas (sin instalar nada)
 
-Todo el contenido visible está en `index.html`. Busca los corchetes `[...]`:
-esos son los textos de ejemplo que debes reemplazar.
+Con Node 22 (ya instalado en el equipo) puedes correr todo **sin `npm install`**:
 
-1. **Datos personales**: nombre, título, presentación, ubicación, idiomas y
-   contacto están en las secciones `#inicio`, `#trayectoria` y `#contacto`.
-2. **Experiencia y formación**: cada `<li class="timeline-item">` es un
-   elemento de la línea de tiempo. Copia y pega uno para añadir más.
-3. **Conocimientos**: cada etiqueta es
-   `<li><span class="tag">Tecnología</span></li>`. Copia un
-   `<article class="skill-group">` completo para crear un grupo nuevo.
-4. **Proyectos**: dentro de `#proyectos` hay un bloque de comentario con la
-   **plantilla copiable** de `<article class="project-card">`. Copia ese
-   bloque, pégalo fuera del comentario y rellena los datos. Si un proyecto no
-   tiene demo o repositorio, simplemente borra ese enlace.
-5. **Enlaces de contacto**: cambia los `href` de correo, GitHub y LinkedIn.
-   Elimina los `<li>` de los canales que Johan no use.
-6. **CV en PDF (opcional)**: guarda el archivo como `assets/cv.pdf` y
-   descomenta el botón de descarga en la sección de inicio (está entre
-   comentarios `<!-- ... -->`).
-7. **Foto de perfil (opcional)**: guarda una imagen en `assets/img/` y
-   agrégala en el hero. Si quieres, se puede integrar sin romper el diseño.
-
-## Cómo cambiar los colores
-
-En `css/styles.css`, al inicio, están las variables `:root`. Por ejemplo, para
-cambiar el color de acento (ahora verde):
-
-```css
---accent: #0e6b4c;        /* color principal */
---accent-strong: #0a523a; /* color al pasar el cursor */
+```powershell
+cmd /c "npm run verify"
+cmd /c "npm test"
 ```
 
-El modo oscuro se adapta solo con la preferencia del sistema
-(`prefers-color-scheme`); sus variables están en el bloque
-`@media (prefers-color-scheme: dark)`.
+O directamente con Node:
 
-## Cómo publicar
+```powershell
+node scripts/verify-html.mjs
+node --test
+```
 
-Al ser archivos estáticos, se puede subir la carpeta tal cual a:
+Qué se protege automáticamente:
+- Cero placeholders de plantilla (`[...]`, `tu-usuario`, etc.).
+- Enlaces externos seguros (`https://` y `rel="noopener noreferrer"` en pestaña nueva), sin enlaces vacíos (`#`), con IDs únicos y anclas internas válidas.
+- Existencia de todos los archivos locales (`css`, `js`, `img`, `pdf`...) para que ningún enlace quede roto.
+- SVGs accesibles y `<img>` con `alt`.
+- **Contraste mínimo WCAG AA (4.5:1)** en tema claro y oscuro, verificado sobre los hex de `styles.css`.
+- **Privacidad:** bloquea publicar por accidente correos o teléfonos personales reales hasta que se autorice producción (y bloquea datos de contacto de terceros siempre).
 
-- **GitHub Pages**, **Netlify** o **Vercel**: arrastra la carpeta o conecta el
-  repositorio (no hace falta comando de build; publica la raíz).
-- **Hosting compartido / cPanel**: sube el contenido a `public_html/`.
+También corre en GitHub Actions (`.github/workflows/portfolio-ci.yml`) en ramas `feat/**`, `fix/**`, `chore/**` y PRs hacia `main`.
 
-## Checklist de información real (para reemplazar los ejemplos)
+## Cómo editar el contenido
 
-- [ ] Nombre completo y título profesional
-- [ ] Presentación corta (2–3 líneas concretas)
-- [ ] Ciudad/país, años de experiencia, idiomas, modalidad de trabajo
-- [ ] Experiencia: cargo, empresa, fechas, logros con datos
-- [ ] Formación: título, institución, fechas, certificaciones
-- [ ] Lista real de conocimientos (¡solo lo que domine!)
-- [ ] Proyectos: nombre, año, descripción, tecnologías, enlaces a código/demo
-- [ ] Correo, GitHub, LinkedIn y otros canales
-- [ ] (Opcional) CV en PDF y foto
+La guía completa con **bloques HTML listos para copiar y pegar** está en **`AGENTS.md` (Sección 5)** — pensada tanto para personas como para agentes de IA (OpenCode carga `AGENTS.md` automáticamente al abrir esta carpeta).
 
-> Nota: las tecnologías PHP, MySQL y WordPress se incluyeron como ejemplo
-> porque en `C:\laragon\www` hay proyectos con ese stack. Ajústalas a los
-> conocimientos reales de Johan.
+Resumen rápido:
+1. **Proyectos:** copia el bloque `<article class="project-card">` de `AGENTS.md` → 5.1 dentro de `.projects-grid`. Usa enlaces reales verificados (solo incluye botón de demo si la URL responde HTTP 200; si no tiene demo, borra ese enlace).
+2. **Experiencia / Formación:** copia `<li class="timeline-item">` de `AGENTS.md` → 5.2 dentro de `<ol class="timeline">`.
+3. **Conocimientos:** agrega `<li><span class="tag">...</span></li>` en `.tag-list` (solo tecnologías reales que domines).
+4. **Colores:** cambia variables en `:root` (tema claro) y en `:root` dentro de `prefers-color-scheme: dark` en `css/styles.css`. Corre `npm test` para confirmar que el contraste sigue siendo ≥ 4.5:1.
+5. **Contacto:** está en `#contacto` (`.channel-list`).
+
+## Privacidad antes de publicar en producción
+
+Por defecto el sitio usa **`correo@ejemplo.com`** y no publica teléfono ni LinkedIn, para evitar mensajes no deseados durante la etapa de portafolio/pruebas.
+
+Cuando Johan autorice pasar a producción con sus datos reales:
+1. Reemplaza el correo (y agrega LinkedIn/teléfono si quiere) en `#contacto`.
+2. Ejecuta `node scripts/verify-html.mjs --allow-real-contact` para la validación local.
+3. Revisa `AGENTS.md` → Sección 3 y 5.5 (y ajusta `tests/htmlIntegrity.test.mjs` solo para el proyecto real) antes de mergear.
+
+> **Nota sobre `referencia-local/`:** carpeta solo local (excluida de Git en `.git/info/exclude` y protegida en CI) que guarda el banner original de referencia. **Nunca la subas a Git ni la enlaces desde `index.html`.**
+
+## Cómo publicar (cuando se apruebe)
+
+Al ser estático, se puede publicar en:
+- **GitHub Pages:** una vez mergeado a `main` y con datos reales autorizados, activar en `Settings → Pages → Deploy from a branch` (`main` / `/ (root)`). Quedará en `https://johanutm04.github.io/portfolio/`. Todas las rutas usan rutas relativas para funcionar bajo subcarpetas. Se recomienda añadir un archivo `.nojekyll` vacío.
+- **Netlify / Vercel:** arrastra la carpeta o conecta el repositorio (sin comando de build, directorio de salida `.`).
+
+### Datos pendientes que puedes personalizar cuando quieras
+- Carrera / institución / años exactos en **Formación** (hoy hay un texto editable marcado con comentario `EDITAR` en `index.html`).
+- Confirmación de tipo de relación en experiencia (empleo, prácticas o freelance) y nivel de inglés.
+- Correo real, LinkedIn y CV en PDF (`assets/cv.pdf`) para producción.

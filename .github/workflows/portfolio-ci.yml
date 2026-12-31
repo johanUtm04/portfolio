@@ -1,0 +1,50 @@
+name: Portfolio CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - 'feat/**'
+      - 'fix/**'
+      - 'chore/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-test:
+    name: Static Integrity & Tests (Node 22)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 22.23.4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.4'
+
+      # Intentionally no `npm ci`: the site and test suite have zero dependencies.
+      - name: Run HTML and CSS integrity verifier (blocking)
+        run: node scripts/verify-html.mjs
+
+      - name: Run automated tests (blocking, node:test)
+        run: node --test
+
+      - name: Verify no private reference folder is tracked in Git
+        run: |
+          if git ls-files | grep -q "referencia-local/"; then
+            echo "Private folder referencia-local/ must never be committed."
+            exit 1
+          fi
+          echo "Private folder check passed."

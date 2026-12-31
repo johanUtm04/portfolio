@@ -1,0 +1,11 @@
+{
+  "name": "johan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static portfolio of Johan Lopez (HTML, CSS and vanilla JavaScript). No runtime dependencies or build step.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "verify": "node scripts/verify-html.mjs"
+  }
+}

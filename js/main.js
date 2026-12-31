@@ -51,7 +51,7 @@
 
     // Si la ventana pasa a tamaño escritorio, limpia el estado del menú
     if (window.matchMedia) {
-      window.matchMedia("(min-width: 761px)").addEventListener("change", function (event) {
+      window.matchMedia("(min-width: 821px)").addEventListener("change", function (event) {
         if (event.matches) {
           setMenu(false);
         }
