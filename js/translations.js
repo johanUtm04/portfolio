@@ -91,10 +91,10 @@
         "Desarrollo de una plataforma en Laravel y MySQL para digitalizar formatos veterinarios que se llevaban en Excel sin historial asociado, permitiendo llenarlos, vincularlos a formularios y consultar su historial.",
 
       "edu1.period": "Actualidad · En curso",
-      "edu1.title": "Estudiante · Universidad Técnica de Morelia (UTM)",
-      "edu1.place": "Formación universitaria actual · Morelia, Michoacán",
+      "edu1.title": "Tecnologías de la Información y Comunicaciones",
+      "edu1.place": "Universidad Técnica de Morelia (UTM) · Morelia, México",
       "edu1.text":
-        "Actualmente curso estudios en la Universidad Técnica de Morelia, combinando la formación académica con proyectos aplicados de software y hardware como UTM ECOSCAN (plataforma de monitoreo ambiental en tiempo real con React, Arduino y módulos ESP32 desarrollada para la propia universidad).",
+        "Actualmente curso la carrera de Tecnologías de la Información y Comunicaciones en la Universidad Técnica de Morelia (UTM), combinando la formación académica con proyectos reales de desarrollo web y sistemas empresariales, así como integración de software y hardware en proyectos como UTM ECOSCAN (monitoreo ambiental en tiempo real con React, Arduino y ESP32).",
 
       "edu2.period": "Formación continua",
       "edu2.title": "Desarrollo full-stack y arquitectura de software",
@@ -244,10 +244,10 @@
         "Built a Laravel and MySQL platform to digitize veterinary forms previously managed in disconnected Excel files, enabling digital form entry linked to records and accessible history.",
 
       "edu1.period": "Present · In Progress",
-      "edu1.title": "Student · Technological University of Morelia (UTM)",
-      "edu1.place": "Current university studies · Morelia, Michoacán",
+      "edu1.title": "Information and Communication Technologies",
+      "edu1.place": "Technological University of Morelia (UTM) · Morelia, Mexico",
       "edu1.text":
-        "Currently pursuing studies at the Technological University of Morelia, combining academic training with applied software and hardware projects such as UTM ECOSCAN (a real-time environmental monitoring platform with React, Arduino and ESP32 modules built for the university).",
+        "I am currently pursuing a degree in Information and Communication Technologies at the Technological University of Morelia (UTM), combining academic training with real-world web development and enterprise systems projects, as well as software and hardware integration in projects such as UTM ECOSCAN (real-time environmental monitoring with React, Arduino and ESP32).",
 
       "edu2.period": "Continuous Learning",
       "edu2.title": "Full-Stack Development & Software Architecture",

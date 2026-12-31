@@ -1,12 +1,27 @@
 // Static project verifier (HTML + CSS integrity). Zero external dependencies.
 // Usage:
 //   node scripts/verify-html.mjs
-//   node scripts/verify-html.mjs --allow-real-contact   (only when production contact data is approved)
+//   node scripts/verify-html.mjs --allow-real-contact   (ad-hoc local override for approved real contact data)
+//
+// Persistent policy for both local runs, tests and CI lives in config/contact-policy.json:
+//   { "allowRealPersonalContact": false }  -> staging/portfolio review (placeholders only)
+//   { "allowRealPersonalContact": true }   -> production approved by Johan (personal data allowed)
 
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { checkHtmlIntegrity, checkCssIntegrity } from './lib/checks.mjs'
+
+export function readContactPolicy(rootDir) {
+  const policyPath = path.join(rootDir, 'config', 'contact-policy.json')
+  try {
+    const parsed = JSON.parse(fs.readFileSync(policyPath, 'utf8'))
+    return Boolean(parsed && parsed.allowRealPersonalContact === true)
+  } catch {
+    // Fail closed (privacy-first): if file is missing or invalid, keep personal data blocked.
+    return false
+  }
+}
 
 export function verifyProjectFiles({
   html,
@@ -27,9 +42,11 @@ const isDirectRun =
 if (isDirectRun) {
   const scriptDir = path.dirname(fileURLToPath(import.meta.url))
   const rootDir = path.resolve(scriptDir, '..')
+
   const allowRealContact =
     process.argv.includes('--allow-real-contact') ||
-    process.env.ALLOW_REAL_CONTACT === 'true'
+    process.env.ALLOW_REAL_CONTACT === 'true' ||
+    readContactPolicy(rootDir)
 
   const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8')
   const css = fs.readFileSync(path.join(rootDir, 'css', 'styles.css'), 'utf8')
@@ -51,6 +68,7 @@ if (isDirectRun) {
     result.errors.forEach((err, i) => console.error(`  ${i + 1}. ${err}`))
     process.exitCode = 1
   } else {
-    console.log('✅ Verificación de integridad HTML/CSS en verde (sin placeholders, enlaces seguros, anclas y assets válidos).')
+    const mode = allowRealContact ? 'contactos personales autorizados (producción)' : 'modo privado (placeholders seguros)'
+    console.log(`✅ Verificación de integridad HTML/CSS en verde [${mode}].`)
   }
 }

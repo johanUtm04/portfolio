@@ -9,7 +9,7 @@ import {
   stripHtmlComments,
   resolveCssAssetPath,
 } from '../scripts/lib/checks.mjs'
-import { verifyProjectFiles } from '../scripts/verify-html.mjs'
+import { verifyProjectFiles, readContactPolicy } from '../scripts/verify-html.mjs'
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -28,7 +28,10 @@ const BASE_HTML = `<!DOCTYPE html><html lang="es"><head><link rel="stylesheet" h
 </body></html>`
 
 test('real portfolio passes full HTML and CSS integrity verification', () => {
-  const result = verifyProjectFiles(readRealProject())
+  const result = verifyProjectFiles({
+    ...readRealProject(),
+    allowRealContact: readContactPolicy(rootDir),
+  })
   assert.deepEqual(result.errors, [])
   assert.equal(result.ok, true)
 })

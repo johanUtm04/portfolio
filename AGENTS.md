@@ -1,125 +1,235 @@
 # Instrucciones persistentes del proyecto — Portafolio de Johan Lopez
 
-> Este archivo lo carga OpenCode automáticamente al iniciar una sesión en `C:\laragon\www\johanPortfolio`, y es la referencia oficial para cualquier agente de IA (o persona) que edite este sitio.
-> **Léelo completo antes de tocar archivos.** Mantenlo actualizado cuando cambien reglas, estructura o estado de publicación, sin incluir secretos ni datos personales reales.
+> Este archivo lo carga OpenCode automáticamente al iniciar sesión en `C:\laragon\www\johanPortfolio` y es la referencia oficial para **cualquier agente de IA** (o persona) que trabaje en este repositorio.
+> **Léelo completo antes de tocar archivos.** Mantenlo actualizado cuando cambien reglas, estructura o estado, **sin incluir contraseñas, tokens ni datos personales reales**.
 
 ---
 
-## 1. Qué es este proyecto (arquitectura)
+## ⚡ BLOQUE DE ARRANQUE — LEER PRIMERO (Playbook maestro de flujo de trabajo)
 
-Portafolio personal de una sola página (`one-page`) de **Johan Lopez** (Morelia, México), desarrollador web full-stack.
+### Cómo te llega este contexto según desde dónde abras la sesión
+- **Si abriste OpenCode en `C:\laragon\www\johanPortfolio`:** este `AGENTS.md` ya se cargó automáticamente. Igual léelo completo antes de actuar.
+- **Si la sesión está abierta en OTRA carpeta (por ejemplo `C:\laragon\www\corporacion-azul-platform`)** y Johan dice *"sigue con mi portafolio"* o *"modifica johanPortfolio"*:
+  1. Las reglas del `AGENTS.md` de la otra carpeta **NO aplican** a este proyecto (la otra tiene Laravel/React/CMS WordPress, rama `staging` y despliegues a HelioHost/Plesk que aquí NO existen).
+  2. **Lee manualmente este archivo (`C:\laragon\www\johanPortfolio\AGENTS.md`)** antes de editar nada.
+  3. En herramientas `shell` usa el parámetro `workdir: "C:\\laragon\\www\\johanPortfolio"` (o `Set-Location` al inicio del comando) y en `read`/`edit`/`write` usa rutas absolutas o relativas bien verificadas. **Nunca edites archivos de `corporacion-azul-platform` cuando Johan pidió su portafolio.**
+
+### El ciclo estándar de trabajo (pasos 0 → 9)
+
+**0. Alinea alcance y límites antes de tocar nada**
+- Confirma con Johan qué quiere y hasta qué puerta llegar:
+  - **Puerta A (por defecto en peticiones visuales locales):** editar + verificar en local + commit + push de rama → reportar.
+  - **Puerta B:** abrir PR hacia `main` (con CI en verde).
+  - **Puerta C (publicación):** merge a `main` y/o activar GitHub Pages — **requiere permiso explícito y separado de Johan**.
+  - **Puerta D (contactos reales):** poner correo/teléfono personales reales — **requiere orden explícita de producción** (Sección 5.5).
+- Si Johan ya confirmó un paso concreto en esta conversación, ejecútalo tal cual sin volver a preguntar lo mismo y detente en el punto acordado.
+- **Decisiones firmes que NO debes re-preguntar** salvo que Johan las cambie:
+  - **CV en PDF: DESCARTADO** (prohibido enlazar `cv.pdf`; hay test que bloquea CI).
+  - **Contactos personales ocultos por ahora:** `correo@ejemplo.com`, sin teléfono ni LinkedIn inventado (`config/contact-policy.json` en `false`).
+  - **`referencia-local/` jamás se commitea ni se enlaza en HTML/CSS.**
+
+**1. Revisa Git y crea/cámbiate a la rama adecuada (nunca trabajes directo en `main` sin permiso)**
+```powershell
+Set-Location "C:\laragon\www\johanPortfolio"
+git status --short
+git branch --show-current
+git fetch origin
+```
+- Si `git status` muestra cambios que **no hiciste tú**, no los sobrescribas ni los borres: investígalos y pregúntale a Johan.
+- Para trabajo nuevo: `git switch -c feat/nombre-corto origin/main` (o continúa en la rama de feature vigente del proyecto si Johan pide seguir sobre ella — actualmente `feat/portfolio-redesign`).
+- **Gotcha real del workflow de CI:** el trigger `push` de `.github/workflows/portfolio-ci.yml` solo escucha ramas `feat/**`, `fix/**` y `chore/**`. Si nombras una rama distinta (ej. `style/...`), haz push **y abre PR hacia `main`** porque `pull_request` corre con cualquier nombre de rama.
+
+**2. Verifica la línea base ANTES de editar**
+```powershell
+cmd /c "npm run verify && npm test"
+```
+- En PowerShell de Laragon usa **siempre `cmd /c "npm ..."`** para esquivar la política de ejecución sobre `npm.ps1`.
+- **No hace falta `npm install` ni `node_modules`:** `package.json` solo tiene scripts; todo corre con módulos nativos de Node 22.
+- Deben pasar los **30 tests** y el verificador en `modo privado (placeholders seguros)`. Si ya fallan antes de tus cambios, avisa a Johan en vez de mezclar errores ajenos con los tuyos.
+
+**3. Edita con las plantillas canónicas y respeta la identidad visual**
+- Usa las plantillas de la **Sección 5** (ya traen `data-i18n`).
+- **Regla bilingüe ES + EN (obligatoria):** por cada texto visible nuevo o editado actualiza **ambos mapas `es` y `en`** de `js/translations.js` y pon `data-i18n="clave"` (o `data-i18n-aria` para `aria-label`). Mantén el texto español inicial del HTML igual a `dict.es[clave]` (test de consistencia lo verifica). Todo valor traducido es **texto plano sin HTML**.
+- **Tarjetas sin líneas:** nada de filetes `border` grises, barras `::before` arriba ni `border-top` divisores en tarjetas (usa variables `--card-grad-from/to` y `--card-shadow`). Excepción: las 4 cajas `.process-box` del flujo `Plan/Design/Develop/Launch` conservan su contorno azul del banner.
+- **Marca de agua `JL`:** solo en sus 4 puntos definidos (Sección 4), nunca encima de texto, botones ni links.
+- **Enlaces reales verificados:** antes de agregar un `href` externo (especialmente `Ver demo`), pruébalo con `curl.exe -s -o NUL -w "%{http_code}" -L -A "Mozilla/5.0" --max-time 20 <url>` sin token. Exige **HTTP 200**; si da 404 (como la vieja demo de `utmecoscan.vercel.app`), **no pongas botón de demo**, deja solo `Código`.
+- Todo `target="_blank"` lleva `rel="noopener noreferrer"`, sin `http://` externo, rutas locales relativas sin `/` inicial (`css/styles.css`, `assets/...`), scripts externos clásicos con `defer` (nada de `<script>` inline ni `onclick=` ni `style="..."` inline).
+
+**4. Pasa los escudos locales**
+```powershell
+cmd /c "npm run verify && npm test"
+```
+- Si algo falla, corrige la causa. **Nunca** borres tests, relajes contraste WCAG 4.5:1, desactives reglas de privacidad ni pongas `continue-on-error: true`.
+
+**5. Verificación visual y funcional real en Chrome (obligatoria antes de commit)**
+- Laragon sirve la rama en vivo: `http://localhost/johanPortfolio/`. Confirma que Laragon responde (`curl.exe -s -o NUL -w "%{http_code}" http://localhost/johanPortfolio/` → 200). Prueba también apertura directa `file:///C:/laragon/www/johanPortfolio/index.html` (doble clic sin servidor).
+- **Disciplina de archivos temporales:** guarda scripts temporales `.mjs`, perfiles temporales de Chrome y capturas PNG en **`C:\Users\Usuario\AppData\Local\Temp\opencode\`** — **jamás dentro del repo**.
+- Chrome en esta PC: `C:\Program Files\Google\Chrome\Application\chrome.exe`. Para automatizar con CDP lanza `--headless=new --disable-gpu --no-first-run --hide-scrollbars --remote-debugging-port=<puerto> --user-data-dir=<carpeta-temp>` y conéctate al WebSocket de `/json/list` con el `WebSocket` nativo de Node 22.
+- Comprueba mínimo:
+  - **1440px tema claro** y **1440px tema oscuro** (`Emulation.setEmulatedMedia` con feature `prefers-color-scheme` = `dark`/`light`).
+  - **390px móvil:** `document.documentElement.scrollWidth === window.innerWidth` (cero scroll horizontal) y el header muestra marca + `ES | EN` + `Menú` sin traslapes.
+  - **Switch ES↔EN:** al hacer clic en `[data-lang="en"]` cambian textos, `document.documentElement.lang === 'en'`, `<title>` y meta description; el scroll no salta al tope; tras recargar (`Page.navigate` a la misma URL) **se mantiene el idioma elegido**.
+  - **Menú móvil bilingüe:** abrir en ES muestra `Cerrar`, cambiar a EN con menú abierto cambia rótulo a `Close` sin cerrarlo, `Escape` lo cierra con foco de regreso en `.nav-toggle` y rótulo `Menu`/`Menú` según idioma.
+  - **0 excepciones JS** (`Runtime.exceptionThrown` vacío).
+- Toma capturas **dentro del viewport** para secciones puntuales (el header es `sticky`: evita artefactos de costura de `captureBeyondViewport` sobre elementos sticky) y **revísalas con visión (`read`)** para corregir cortes o solapes antes de commit.
+
+**6. Commit limpio en inglés (Conventional Commits)**
+```powershell
+git add <rutas-explicitas-que-editaste>
+git diff --cached --name-only
+git commit -m "feat(portfolio): ..."
+```
+- Revisa que en staged NO estén `referencia-local/`, capturas temporales ni archivos de la otra carpeta. Nunca uses `git add -f`.
+- Prefijos válidos: `feat(portfolio):`, `fix(portfolio):`, `style(portfolio):`, `test(ci):`, `docs(...)`, `chore(...)`. Títulos de PR y ramas en inglés; conversación con Johan en español.
+
+**7. Push de rama con Git Credential Manager (sin popups ni cuelgues)**
+```powershell
+$env:GIT_TERMINAL_PROMPT='0'; $env:GCM_INTERACTIVE='Never'
+git -c "credential.helper=" -c "credential.helper=C:/laragon/bin/git/mingw64/bin/git-credential-manager.exe" push -u origin <rama>
+```
+- El primer `-c "credential.helper="` vacío es obligatorio: limpia el `helper-selector` multi-valor de Laragon. Nunca uses `git push --force` sin permiso expreso.
+
+**8. Verifica `Portfolio CI` en GitHub Actions en la nube (no basta con tests locales)**
+- Usa el helper `gh()` de la **Sección 7.1** para consultar `/actions/runs?branch=<rama>&per_page=10` y buscar el run con tu `head_sha`.
+- Espera hasta `status === "completed"` y exige **`conclusion === "success"`** (también puedes mirar `/commits/{sha}/check-runs`, check `Static Integrity & Tests (Node 22)`).
+- Si falla CI: consulta `/actions/runs/{run_id}/jobs` para ubicar el job/paso fallido, corrige en local, pasa escudos locales, haz commit nuevo y push (sin force push) y repite hasta verde.
+
+**9. Entrega al usuario y puertas siguientes (solo con permiso explícito)**
+- **Entrega por defecto:** reporta en español, claro y breve: qué cambió, cómo verlo en local (`http://localhost/johanPortfolio/` con `Ctrl+F5` o doble clic a `index.html`), nombre de rama + commit + link del run de CI verde, y pendientes opcionales. **Detente ahí.**
+- **Abrir PR (`POST /pulls`):** solo si Johan lo autoriza. `base: "main"`, `head` tu rama, título y cuerpo en inglés. Espera CI `success` y `mergeable_state === "clean"`. Merge (`PUT /pulls/{n}/merge` con `{"merge_method":"merge"}`) **solo tras permiso explícito**.
+- **Activar GitHub Pages o poner contactos reales:** solo tras permiso explícito de Johan, siguiendo exactamente **Sección 8** (Pages) y **Sección 5.5** (contactos con `config/contact-policy.json`).
+
+---
+
+## 1. Qué es este proyecto (arquitectura y mapa de archivos)
+
+Portafolio personal de una página (`one-page`) de **Johan Lopez** (Morelia, México), desarrollador web full-stack, estudiante en la **Universidad Técnica de Morelia (UTM)**.
 
 - **Stack:** HTML semántico + CSS moderno + JavaScript clásico (`vanilla JS`).
-- **Cero dependencias y cero build:** NO es React, NO tiene bundler y **no requiere `npm install`** para verse ni para probarse.
-- **`package.json` solo define scripts** (`npm test` y `npm run verify` usando Node estándar). Nunca agregues dependencias a `package.json` sin permiso explícito del usuario.
-- **Se ve de 3 formas locales (todas soportadas):**
-  1. Doble clic a `index.html` (`file:///C:/laragon/www/johanPortfolio/index.html`) — sin módulos ES en el navegador que bloqueen `file://`.
-  2. Laragon: **`http://localhost/johanPortfolio/`** (document root de Laragon apunta a `C:\laragon\www`).
-  3. `http://johanportfolio.test` (si el host virtual de Laragon está creado).
+- **Cero dependencias y cero build:** NO usa frameworks ni bundler. **`package.json` solo contiene scripts** (`test` → `node --test` y `verify` → `node scripts/verify-html.mjs`). Nunca agregues dependencias sin permiso expreso de Johan.
+- **Tres formas de verlo localmente (todas soportadas y probadas):**
+  1. `http://localhost/johanPortfolio/` (Laragon con Apache/Nginx corriendo).
+  2. Doble clic en `index.html` (`file:///C:/laragon/www/johanPortfolio/index.html`) — por eso los scripts del navegador son **scripts clásicos** y no módulos `type="module"` (los módulos ES fallan por CORS en `file://`).
+  3. `http://johanportfolio.test` (si el host virtual existe en Laragon).
 - **Repo GitHub público:** `https://github.com/johanUtm04/portfolio.git`.
-- **Estado de publicación:** GitHub Pages NO está activado al crear esta guía (`https://johanutm04.github.io/portfolio/` respondía HTTP 404). Aun así, **nunca hagas push a `main` sin autorización explícita** porque `main` podría activarse en Pages más adelante.
+- **Estado de publicación:** GitHub Pages NO activo al escribir este documento (`https://johanutm04.github.io/portfolio/` da HTTP 404). Aun así, **nunca hagas push a `main` sin permiso** porque Johan puede activar Pages sobre `main`.
 
-### Mapa de archivos
+### Mapa de archivos completo
 
-| Archivo / Carpeta | Función | ¿Quién lo edita? |
-|---|---|---|
-| `index.html` | Todo el contenido visible y estructura semántica (una sola página con anclas `#inicio`, `#trayectoria`, `#conocimientos`, `#proyectos`, `#contacto`). | Edición directa con bloques copiables (Sección 5) |
-| `css/styles.css` | Todos los estilos, variables `:root` de tema claro, `:root` de tema oscuro (`prefers-color-scheme`), responsive, `prefers-reduced-motion` y `@media print`. | Variables para colores; reglas por componente |
-| `js/main.js` | IIFE clásico (`defer`): (1) año automático `#year`, (2) menú móvil `aria-expanded` + Escape + cierre al hacer clic, (3) scroll-spy con `IntersectionObserver` que marca `.is-active` y `aria-current="location"`. | Mantener hooks DOM intactos |
-| `assets/favicon.svg` | Favicon SVG del logo monitor con nodos en azul de marca (`#286cb0`). | Vector editable |
-| `scripts/verify-html.mjs` | Verificador CLI de integridad HTML/CSS (sin dependencias). Exporta `verifyProjectFiles`. | Solo si cambian reglas de validación (actualiza tests) |
-| `scripts/lib/checks.mjs` | Lógica pura de validación HTML/CSS (sin `fs` — fácil de testear). | Con tests obligatorios |
-| `scripts/lib/contrast.mjs` | Cálculo puro de luminancia/contraste WCAG y parser de bloques `:root`. | Con tests obligatorios |
-| `tests/*.test.mjs` | Tests con `node:test` y `node:assert/strict` (integridad + contraste WCAG + identidad de marca). | Mantenerlos siempre en verde |
-| `.github/workflows/portfolio-ci.yml` | CI bloqueante en GitHub Actions (`Portfolio CI` → job `Static Integrity & Tests (Node 22)`). Acciones fijadas por SHA. | Cambios mínimos y justificados |
-| `AGENTS.md` | Este archivo (reglas persistentes para agentes). | Mantener actualizado |
-| `README.md` | Guía humana del repo. | Sincronizada con `AGENTS.md` |
-| `referencia-local/` | **CARPETA PRIVADA LOCAL** con el banner original de LinkedIn (`banner-linkedin.png`). Excluida de Git mediante `.git/info/exclude`. | **Nunca commitear ni enlazar en el sitio público** |
+| Ruta | Función y contratos importantes |
+|---|---|
+| `index.html` | Estructura semántica y textos iniciales en español con `data-i18n` / `data-i18n-aria`. 5 anclas: `#inicio`, `#trayectoria`, `#conocimientos`, `#proyectos`, `#contacto` (más `#contenido` para skip-link). |
+| `css/styles.css` | Variables `:root` (claro), `:root` dentro de `prefers-color-scheme: dark` (oscuro) y `:root` en `@media print` (impresión). Tarjetas sin líneas (`--card-grad-*`), watermarks `JL`, switch `.lang-switch`, responsive y `prefers-reduced-motion`. |
+| `js/translations.js` | Diccionario `window.JL_TRANSLATIONS` con `es` y `en` en script clásico (IIFE sobre `window`/`globalThis`). Compatible con navegador normal, `file://` e importable desde tests de Node. |
+| `js/i18n.js` | Selector ES/EN. **Solo usa `textContent` y `setAttribute('aria-label')`** (jamás `.innerHTML`). Cambia `<html lang>`, `<title>`, meta `description`, persiste en `localStorage` clave `jl-portfolio-lang-v1` con `try/catch`, y sincroniza `data-label-open`/`data-label-closed` del botón móvil. |
+| `js/main.js` | IIFE clásico: (1) año automático `#year`, (2) menú móvil accesible que lee rótulos de `data-label-open`/`data-label-closed` (fallback `Cerrar`/`Menú`), cierra con Escape y devuelve foco, (3) scroll-spy con `IntersectionObserver` (`.is-active`, `aria-current="location"`). |
+| `assets/favicon.svg` | Favicon vectorial del logo monitor con nodos azul (`#286cb0`). |
+| `assets/jl-watermark.svg` | Monograma vectorial **JL** (`viewBox="0 0 116 64"`, relleno `#286cb0`) usado como imagen CSS por las 4 marcas de agua. La opacidad se controla en CSS, no en el SVG. |
+| `config/contact-policy.json` | **Política única de privacidad** (`{"allowRealPersonalContact": false}`). La leen verificador CLI, tests y GitHub Actions CI. Debe ser booleano (`false` = modo seguro). |
+| `scripts/verify-html.mjs` | Verificador CLI y exportaciones `verifyProjectFiles(...)` y `readContactPolicy(rootDir)` (si el archivo de política falta o es inválido, devuelve `false` — falla cerrado en privacidad). |
+| `scripts/lib/checks.mjs` | Reglas puras de validación HTML/CSS (sin `fs`, fáciles de testear). |
+| `scripts/lib/contrast.mjs` | Luminancia y ratio de contraste WCAG + `parseRootBlocks` (índice 0 = claro, 1 = oscuro, 2 = impresión). |
+| `tests/htmlIntegrity.test.mjs` | Integridad HTML/CSS, privacidad, scripts inline, `url()` CSS y proyecto real según `readContactPolicy`. |
+| `tests/designTokens.test.mjs` | Contraste WCAG AA ≥ 4.5:1 en claro y oscuro, paleta azul del banner, fuente normal sin Google Fonts. |
+| `tests/i18n.test.mjs` | Paridad de claves `es`/`en`, valores planos sin HTML, cobertura exacta con `index.html` (sin huérfanas), sin `.innerHTML` en código JS (ignora comentarios), sin `<script>` inline. |
+| `tests/consistency.test.mjs` | Validez de `config/contact-policy.json`, privacidad de terceros siempre bloqueada, texto inicial ES hoja idéntico a `dict.es`, datos confirmados (B2, carrera TIC UTM) y CV bloqueado. |
+| `.github/workflows/portfolio-ci.yml` | CI `Portfolio CI` (job `Static Integrity & Tests (Node 22)`), acciones fijadas por SHA. Corre `verify`, `node --test` y chequeo de que Git no rastrea `referencia-local/`. |
+| `AGENTS.md` / `README.md` | Guía para agentes (este archivo) y guía humana — mantenerlas sincronizadas. |
+| `referencia-local/` | **CARPETA PRIVADA LOCAL** con `banner-linkedin.png` (contiene el teléfono y Gmail reales de Johan). Protegida en `.git/info/exclude` y en CI. |
 
 ---
 
-## 2. Reglas de colaboración obligatorias
+## 2. Reglas de colaboración con Johan
 
-1. **Confirmación antes de actuar:** pregunta y espera confirmación explícita del usuario antes de editar/crear archivos, crear ramas, hacer commit, push, abrir PR o activar publicación. (Excepción: si el usuario ya confirmó explícitamente el alcance concreto en la conversación actual, ejecuta exactamente ese alcance y detente en el punto acordado).
-2. **Idiomas:**
-   - Conversación con Johan: **español** claro y directo.
-   - Nombres de ramas, mensajes de commit (**Conventional Commits**: `feat(portfolio): ...`, `fix(assets): ...`, `style(css): ...`, `test(ci): ...`, `docs(readme): ...`, `chore(ci): ...`) y títulos/cuerpos de PR: **en inglés**.
-   - Contenido visible de la página web: **español** (salvo nombres propios o términos de marca como `Plan`, `Design`, `Develop`, `Launch` en el diagrama del banner).
-3. **Flujo Git seguro (blindado):**
-   - Parte de una rama limpia (`feat/...`, `fix/...`, `chore/...`) desde `main` actualizado.
-   - Abre PR hacia `main` y espera que el check de CI **`Static Integrity & Tests (Node 22)` salga `success`** antes de mergear. **Nunca mergees con CI en rojo.**
-   - Nunca `git push --force`, ni `git reset --hard` sobre trabajo del usuario, ni reescritura de historial sin permiso explícito.
-   - Para hacer push desde PowerShell en esta PC (Laragon + GCM), usa:
-     ```powershell
-     $env:GIT_TERMINAL_PROMPT='0'; $env:GCM_INTERACTIVE='Never'
-     git -c "credential.helper=" -c "credential.helper=C:/laragon/bin/git/mingw64/bin/git-credential-manager.exe" push origin <rama>
-     ```
-     Nunca imprimas tokens ni encabezados `Authorization` en la salida.
-4. **No instalar dependencias ni frameworks sin permiso:** este sitio funciona con HTML/CSS/JS puros y `node --test`. No agregues React/Vue/Tailwind/Bootstrap/Google Fonts externas ni corras `npm install <paquete>` sin autorización expresa de Johan.
-5. **Conservar features existentes:** mantén funcionando el menú móvil accesible, el año automático, el scroll-spy de la navegación, el enlace "Saltar al contenido", el modo oscuro automático por sistema, `prefers-reduced-motion` y los estilos `@media print` (permite exportar el portafolio a PDF limpio desde el navegador).
+1. **Confirmación antes de actuar:** pide confirmación antes de editar/crear archivos, crear ramas, commit, push, PR o publicar — salvo que ya te haya autorizado explícitamente ese alcance en la conversación actual. En ese caso ejecuta exactamente lo confirmado y detente en el punto acordado.
+2. **Idiomas:** conversación con Johan **en español** (claro, conciso, sin muros de texto). Ramas, commits (Conventional Commits), PRs en **inglés**. Contenido de la web en español e inglés mediante el sistema i18n.
+3. **No instalar nada sin permiso:** no ejecutes `npm install <paquete>` ni agregues frameworks, Tailwind, Bootstrap, fuentes de Google Fonts ni librerías i18n externas. Todo el sistema bilingüe, tests y verificador ya funcionan sin instalar una sola dependencia.
+4. **No destructivo:** nunca `git push --force`, `git reset --hard` sobre trabajo de Johan ni reescribas historial sin autorización expresa. No edites ni borres archivos de otros proyectos en `C:\laragon\www` cuando te pidan trabajar aquí.
+5. **Mantén features existentes funcionando:** skip-link "Saltar al contenido", menú móvil accesible con Escape/foco, scroll-spy, año automático, modo oscuro por sistema, `prefers-reduced-motion`, modo impresión limpio (`@media print` — exportar a PDF por navegador sigue funcionando aunque el archivo CV esté descartado) y el selector bilingüe.
 
 ---
 
 ## 3. Privacidad y datos personales (REGLA CRÍTICA)
 
-Este portafolio es público. Johan pidió proteger sus contactos reales hasta que el proyecto pase a producción con su aprobación.
-
-1. **Estado seguro por defecto:**
-   - Correo público: **`correo@ejemplo.com`** (es el único correo de ejemplo explícitamente permitido por el verificador).
-   - Teléfono: **no se publica**.
-   - LinkedIn: **no se publica enlace inventado** — solo se agrega si Johan pasa su URL exacta de LinkedIn.
-   - GitHub: sí se publica el real (`https://github.com/johanUtm04`).
-   - Ubicación: `Morelia, México`.
-2. **El verificador bloquea fugas de datos reales:**
-   - `scripts/lib/checks.mjs` bloquea automáticamente el Gmail personal real y el teléfono personal real de Johan en HTML.
-   - El flag `--allow-real-contact` (o `ALLOW_REAL_CONTACT=true`) **solo se usa cuando Johan autorice explícitamente pasar a producción con sus datos reales**.
-   - **Los datos de contacto reales de terceros (empleadores, compañeros o clientes corporativos) están bloqueados SIEMPRE**, incluso con `--allow-real-contact` (el test lo comprueba).
-3. **`referencia-local/` jamás se publica ni se commitea:**
-   - La imagen original de su banner (`referencia-local/banner-linkedin.png`) **contiene su teléfono y correo reales**.
-   - Está protegida por dos candados: (a) línea `/referencia-local/` en `.git/info/exclude`, y (b) step bloqueante en CI que falla si `git ls-files` incluye `referencia-local/`.
-   - Además el verificador rechaza cualquier `href`, `src` o mención a `referencia-local/` dentro de `index.html` o `css/styles.css`.
-   - Nunca borres `.git/info/exclude` ni esa entrada; no uses `git add -f` para forzarla.
+1. **Modo seguro actual (por defecto):**
+   - Correo: **`correo@ejemplo.com`** (único correo de ejemplo permitido por el verificador).
+   - Teléfono personal: **no se publica**.
+   - LinkedIn: **solo si Johan pasa su URL exacta** (no inventes `linkedin.com/in/...`).
+   - GitHub: sí, real (`https://github.com/johanUtm04`). Ubicación: `Morelia, México`.
+2. **Protecciones en código (verificadas por tests):**
+   - `scripts/lib/checks.mjs` bloquea el Gmail personal real y el teléfono personal real de Johan cuando la política es `false`, y **siempre bloquea correos/teléfonos reales de terceros (Corporación Azul)** en cualquier modo.
+   - Política centralizada: **`config/contact-policy.json`** → `{"allowRealPersonalContact": false}`. CLI (`npm run verify`), tests (`npm test`) y CI leen este archivo; override ad-hoc local solo con `--allow-real-contact` o `ALLOW_REAL_CONTACT=true`. Falta/corrupción del JSON = bloqueado (`false`).
+3. **`referencia-local/` — tres candados (nunca romper):**
+   - Candado 1: entrada `/referencia-local/` en `.git/info/exclude` (archivo local de Git — no crear ni modificar `.gitignore` rastreado para esto). Nunca uses `git add -f`.
+   - Candado 2: el verificador rechaza cualquier mención a `referencia-local/` en `index.html` y `css/styles.css`.
+   - Candado 3: step en GitHub Actions CI que falla si `git ls-files` lista algo dentro de `referencia-local/`.
+   - Nunca muevas el banner a `assets/` ni lo subas como imagen del sitio (contiene datos personales impresos).
+4. **Sin secretos:** jamás escribas tokens, contraseñas ni correos/teléfonos personales reales en `AGENTS.md`, `README.md`, commits o PRs.
 
 ---
 
-## 4. Identidad visual oficial (medida del banner de LinkedIn)
+## 4. Identidad visual oficial (extraída del banner de LinkedIn)
 
-La identidad proviene del banner personal de **JOHAN LOPEZ SOFTWARE**. No la cambies por otra paleta salvo petición explícita de Johan.
+Paleta medida píxel a píxel del banner **JOHAN LOPEZ SOFTWARE**:
 
-### Paleta exacta
-
-| Variable CSS | Tema claro (`:root`) | Tema oscuro (`prefers-color-scheme: dark`) | Uso |
+| Variable | Tema claro (`:root` índice 0) | Tema oscuro (`:root` índice 1) | Uso |
 |---|---|---|---|
-| `--accent` | `#286cb0` (azul acero) | `#69aaf6` | Enlaces, iconos, cajas de icono, rótulos, bordes activos |
-| `--accent-strong` | `#1d538c` | `#8ec3ff` | Hover de texto / acento fuerte |
-| `--accent-bright` | `#4c88f0` (azul vivo) | `#4c88f0` | Cintas diagonales, círculo geométrico, detalles decorativos |
-| `--heading` | `#04142c` (tinta del banner) | `#f5f9ff` | `h1`–`h4`, textos de marca |
-| `--text` | `#1d2d42` | `#dbe6f5` | Texto de cuerpo |
-| `--muted` | `#4f5f75` | `#a7b8d0` | Texto secundario (siempre ≥4.5:1 de contraste) |
-| `--bg` / `--surface` | `#ffffff` | `#0b1729` / `#111f36` | Fondos base y tarjetas |
-| `--surface-2` | `#f3f7fd` | `#0e1b30` | Secciones alternas y chips |
-| `--accent-btn` / `--accent-btn-hover` | `#286cb0` / `#1d538c` | `#286cb0` / `#1d538c` (igual en ambos temas para conservar contraste con blanco) | Botón primario con texto blanco |
+| `--accent` | `#286cb0` (azul acero) | `#69aaf6` | Enlaces, iconos, rótulos, acentos |
+| `--accent-strong` | `#1d538c` | `#8ec3ff` | Hover de texto |
+| `--accent-bright` | `#4c88f0` (azul vivo) | `#4c88f0` | Cintas diagonales, círculo geométrico |
+| `--heading` | `#04142c` (tinta banner) | `#f5f9ff` | Títulos `h1`–`h4` |
+| `--text` | `#1d2d42` | `#dbe6f5` | Cuerpo de texto |
+| `--muted` | `#4f5f75` | `#a7b8d0` | Texto secundario (siempre contraste ≥4.5:1) |
+| `--bg` / `--surface` | `#ffffff` | `#0b1729` / `#111f36` | Fondos base y canales |
+| `--surface-2` | `#f3f7fd` | `#0e1b30` | Secciones alternas y switch idioma |
+| `--accent-btn` / `--accent-btn-hover` | `#286cb0` / `#1d538c` | `#286cb0` / `#1d538c` (mismos en ambos temas para contraste blanco AA) | Botón primario y círculos de contacto |
 
-### Reglas de estilo
+Variables de superficies suaves de tarjetas (definidas también en oscuro y print):
+- `--card-grad-from` / `--card-grad-to` (claro: `#ffffff` → `#eef5ff`; oscuro: `#142843` → `#0e1d34`).
+- `--featured-grad-from` / `--featured-grad-to` (tarjeta destacada).
+- `--channel-bg`, `--tag-bg` y `--card-shadow`.
 
-- **Tipografía normal del sistema:** `--font: system-ui, -apple-system, "Segoe UI", Roboto, ...`. Johan pidió explícitamente fuente normal: **no añadas Google Fonts ni fuentes externas** sin permiso. Hay un test que falla si detecta `fonts.googleapis.com`.
-- **Logo monitor con nodos:** SVG lineal (usado en header y gran versión en tarjeta del hero, y en `assets/favicon.svg`).
-- **Regla azul bajo títulos:** `.section-title::after` dibuja la barra azul de 44px bajo el título (igual que bajo `SOFTWARE` en el banner).
-- **Motivos geométricos:** `.hero-geo` contiene el círculo suave azul izquierdo y las cintas diagonales dobles en los extremos (el `.hero` tiene `overflow: hidden` para que jamás causen scroll horizontal). Mantenlos decorativos con `aria-hidden="true"` y baja opacidad en pantallas <1100px para no invadir el texto.
-- **Flujo `Plan → Design → Develop → Launch`:** `.process-flow` con `.process-box` de borde azul redondeado, iconos lineales y línea punteada conectora.
-- **Canales de contacto:** iconos dentro de círculos azules (`.channel-icon`) alineados a la izquierda del texto, como la columna de contacto del banner.
-- **Contraste WCAG AA obligatorio:** todos los textos y enlaces deben tener ratio **≥ 4.5:1** en tema claro y oscuro (`tests/designTokens.test.mjs` lo verifica automáticamente sobre los valores hex de `styles.css`).
-- **Compatibilidad CSP (seguridad "tan blindada como Corporación Azul"):** no uses scripts inline, `onclick=` ni atributos `style="..."` en `index.html`. Todo JavaScript va en `js/main.js` y todo CSS en `css/styles.css` para permitir una cabecera CSP estricta (`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'`).
+### Reglas de estilo obligatorias
+- **Tipografía normal del sistema:** `--font: system-ui, -apple-system, "Segoe UI", Roboto, ...`. Prohibido agregar Google Fonts sin permiso (hay test que falla si aparece `fonts.googleapis.com`).
+- **Logo monitor con nodos:** SVG vectorial en `.brand-mark` del header y gran versión `.lockup-icon` en tarjeta del hero + favicon.
+- **Regla azul bajo títulos:** `.section-title::after` (barra azul de 44px debajo de cada `h2.section-title`, como bajo `SOFTWARE` en el banner).
+- **Tarjetas SIN líneas (pedido expreso de Johan):** `.project-card`, `.skill-group`, `.fact`, `.contact-panel`, `.channel` y `.hero-card` usan **fondos degradados suaves (`linear-gradient`) + sombra suave (`--card-shadow`), SIN `border` grises, SIN barras superiores `::before` y SIN `border-top` divisorio en `.project-links`**. Los iconos `.skill-icon` y `.project-badge` van sobre fondo azul suave (`--accent-soft`) **sin borde delineado**.
+  - **Excepción de identidad:** `.process-box` (`Plan`, `Design`, `Develop`, `Launch`) **SÍ conserva su contorno azul de 2px y línea punteada conectora**, porque reproduce las cajas de iconos de su banner.
+  - Tampoco pongas divisores en `.hero-card-meta` (sin `border-top`, solo separación limpia).
+- **Motivos geométricos del hero (`.hero-geo`):** círculo izquierdo y cintas diagonales dobles. `.hero` tiene `overflow: hidden` y `body` `overflow-x: clip`; en `<1100px` se baja opacidad de las cintas para no invadir el texto.
+- **Marca de agua `JL` — 4 puntos exactos (no invaden textos):**
+  1. `.jl-watermark--hero`: span dentro de `.hero-geo` (esquina inferior izquierda del hero, `opacity: 0.065` claro / `0.12` oscuro; en `<1100px` se mueve a derecha tenue).
+  2. `.hero-card::after`: sello pequeño de `38px` en esquina superior derecha de la tarjeta del hero (`top: 22px; right: 24px; opacity: 0.28` claro / `0.45` oscuro).
+  3. `.contact-watermark`: `<div class="contact-watermark" aria-hidden="true"></div>` dentro de `.contact-copy` **debajo** de `.contact-intro` (usa el espacio libre bajo el párrafo, `126×70px`, `opacity: 0.2`).
+  4. `.footer-mark`: span de `30px` dentro de `.footer-brandline` al inicio del `<p>` del footer junto al `©` (`opacity: 0.9`).
+  - Todos usan `background-image: url("../assets/jl-watermark.svg")`, `pointer-events: none` y decoración oculta a lectores de pantalla. Para ajustar intensidad cambia solo `opacity` de esas clases; nunca pongas marcas de agua encima de títulos, datos o botones.
+- **Switch de idioma (`ES | EN`):** `.lang-switch` dentro de `.header-tools` (junto a `.nav-toggle`). Contenedor fino con `background: var(--surface-2)`, `border-radius: 9px`, botones `.lang-option` pequeños (`ES` y `EN` en mayúsculas sin `data-i18n`) y activo `.is-active` con fondo `var(--surface)` y texto `var(--accent)`. En móvil (`<480px`) el brand se compacta para que quepa sin solapes.
+- **Contraste WCAG AA:** todo texto y enlace debe tener ratio ≥ 4.5:1 en claro y oscuro (`designTokens.test.mjs`).
+- **Impresión (`@media print`):** limpia fondos a blanco, oculta navegación/botones/decoraciones y evita cortar tarjetas entre páginas (permite exportar PDF desde el navegador).
+- **Compatibilidad CSP:** cero scripts inline, cero `onclick=`, cero `style="..."` inline. Compatible con `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'`.
 
 ---
 
-## 5. Recetas exactas de edición (bloques canónicos copiables)
+## 5. Recetas exactas de edición (plantillas canónicas copiables)
 
-> Estas plantillas son la **única fuente de verdad**. Si editas el HTML directamente, copia de aquí. **Nunca dejes corchetes `[...]` fuera de comentarios HTML** (el verificador los bloquea).
+> Estas plantillas son la **única fuente de verdad** y **ya incluyen `data-i18n`**. Cópialas desde aquí.
+>
+> **Regla de oro bilingüe ES + EN:**
+> 1. En `index.html`, elemento con `data-i18n="clave"` (solo texto) o `data-i18n-aria="clave"` (`aria-label`).
+> 2. En `js/translations.js`, añade `"clave"` en el mapa **`es`** y en el mapa **`en`**, con **texto plano** (sin `<b>`, `<strong>`, `<br>` ni ningún tag HTML).
+>
+> **Lo que los tests (`i18n.test.mjs` y `consistency.test.mjs`) bloquean en CI:**
+> - Clave presente en `es` pero ausente en `en` (o viceversa).
+> - Clave del HTML que falte en el diccionario, o clave del diccionario **huérfana** (no usada en `index.html`). Excepciones permitidas porque las usa JS directamente: `meta.title`, `meta.description`, `ui.menuOpen`, `ui.menuClose`.
+> - Valores vacíos o con etiquetas HTML.
+> - `.innerHTML` en el código de `js/i18n.js` o `js/main.js` (los comentarios explicativos se ignoran en el test).
+> - **Desincronía del español inicial:** en todo elemento hoja simple `<tag data-i18n="clave">...</tag>` (sin etiquetas hijas), el texto dentro del HTML debe ser **exactamente** `dict.es[clave]` (salvo espacios múltiples y `&amp;`). Para negritas o partes en otro idioma dentro de un párrafo, divide en spans hermanos cada uno con su `data-i18n` (ejemplo real: `about.p1a`, `about.name` en `<strong>`, `about.p1b`, `about.locBold` en `<strong>`, etc.). Así alternar ES→EN→ES devuelve exactamente el texto original.
+> - **Atributos que reconoce `js/i18n.js` (no inventes otros sin extender script y tests):** `data-i18n` (`textContent`) y `data-i18n-aria` (`aria-label`). Además actualiza `meta.title`, `meta.description`, botones de idioma y rótulos móviles `ui.menuOpen`/`ui.menuClose` mediante `data-label-open`/`data-label-closed`.
+> - **Valores idénticos en ES y EN** (URLs, correo, GitHub, nombres propios de tecnologías como `React` o `Laravel`, `Plan`, `Design`, `Develop`, `Launch`, `JOHAN LOPEZ`) van directos en el HTML **sin `data-i18n`**.
 
-### 5.1 Añadir una tarjeta de proyecto
+### 5.1 Añadir una tarjeta de proyecto (sin líneas)
 
-Pega este bloque dentro de `<div class="projects-grid">` en `index.html`. Cambia textos, año, tecnologías y URLs **verificadas públicamente**:
+Pega dentro de `<div class="projects-grid">` en `index.html` (sustituye `p7` por el siguiente número libre, p. ej. `p7` si hoy existen `p1`–`p6`), verifica URLs con HTTP 200 y añade las claves en `es` y `en`:
 
 ```html
 <article class="project-card">
@@ -127,12 +237,10 @@ Pega este bloque dentro de `<div class="projects-grid">` en `index.html`. Cambia
     <span class="project-badge" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
     </span>
-    <span class="project-year">2026</span>
+    <span class="project-year" data-i18n="p7.year">2026</span>
   </div>
-  <h3 class="project-title">Nombre real del proyecto</h3>
-  <p class="project-desc">
-    Qué problema resuelve, para quién y qué construiste tú (2 o 3 líneas concretas, sin relleno).
-  </p>
+  <h3 class="project-title" data-i18n="p7.title">Nombre real del proyecto</h3>
+  <p class="project-desc" data-i18n="p7.desc">Descripción concreta del problema y la solución en español.</p>
   <ul class="tag-list project-tags">
     <li><span class="tag">React</span></li>
     <li><span class="tag">TypeScript</span></li>
@@ -140,141 +248,210 @@ Pega este bloque dentro de `<div class="projects-grid">` en `index.html`. Cambia
   </ul>
   <div class="project-links">
     <a class="project-link project-link--code" href="https://github.com/johanUtm04/REPO_REAL" target="_blank" rel="noopener noreferrer">
-      Código <span class="arrow" aria-hidden="true">↗</span>
+      <span data-i18n="link.code">Código</span> <span class="arrow" aria-hidden="true">↗</span>
     </a>
     <a class="project-link project-link--demo" href="https://URL_DEMO_VERIFICADA" target="_blank" rel="noopener noreferrer">
-      Ver demo <span class="arrow" aria-hidden="true">↗</span>
+      <span data-i18n="link.demo">Ver demo</span> <span class="arrow" aria-hidden="true">↗</span>
     </a>
   </div>
 </article>
 ```
 
-Reglas de proyectos:
-- **Sin enlaces rotos ni falsos:** antes de poner un `href` externo (sobre todo `Ver demo` o `Código`), verifícalo con una petición GET (`curl.exe -s -o NUL -w "%{http_code}" -L -A "Mozilla/5.0" <url>`). Exige **HTTP 200**. Si la demo da 404 o ya no existe, **borra el enlace `Ver demo` y deja solo `Código`** (como hacemos con `UTM ECOSCAN`, cuya demo antigua de Vercel dio 404).
-- Todo `target="_blank"` **debe** llevar `rel="noopener noreferrer"` (lo verifica CI).
-- Para tarjeta destacada usa además la clase `project-card--featured` en el `<article>`.
+- Claves nuevas en `js/translations.js` (`es` y `en`): **`p7.year`**, **`p7.title`**, **`p7.desc`** (asegúrate de poner el texto español del diccionario en el HTML inicial). `link.code` y `link.demo` **ya existen** — reutilízalos en cada tarjeta sin duplicarlos en el diccionario.
+- Si no hay demo activa HTTP 200, omite el segundo `<a>` (`project-link--demo`) y deja solo `Código`. Para destacar una tarjeta usa `class="project-card project-card--featured"` (sin añadir barras ni bordes).
 
 ### 5.2 Añadir Experiencia o Formación (`timeline-item`)
 
-Pega dentro del `<ol class="timeline">` correspondiente. Para Formación no inventes títulos ni universidades: pide a Johan el dato real o deja un comentario `<!-- TODO (Johan): confirmar ... -->` con texto honesto.
+Pega en el `<ol class="timeline">` correspondiente (prefijos libres: `exp4` para experiencia, `edu3` para formación) y añade sus **4 claves** (`period`, `title`, `place`, `text`) en `es` y `en`:
 
 ```html
 <li class="timeline-item">
-  <span class="timeline-period">2025 — 2026</span>
+  <span class="timeline-period" data-i18n="exp4.period">2025 — 2026</span>
   <div class="timeline-body">
-    <h4>Cargo o rol · Proyecto / Institución</h4>
-    <p class="timeline-place">Contexto, ciudad o tipo de trabajo</p>
-    <p>Qué hiciste y qué lograste con hechos concretos y tecnologías reales.</p>
+    <h4 data-i18n="exp4.title">Rol · Proyecto / Institución</h4>
+    <p class="timeline-place" data-i18n="exp4.place">Contexto · Ciudad</p>
+    <p data-i18n="exp4.text">Logro concreto real con tecnologías que Johan usó.</p>
   </div>
 </li>
 ```
 
+Notas:
+- Para no romper la regla de texto inicial ES, puedes editar el texto en español en `js/translations.js` y **copiar exactamente ese mismo string** dentro de las etiquetas en `index.html` (o sincronizar con script leyendo `JL_TRANSLATIONS.es`). Los `<span class="timeline-period">` usan líneas punteadas/puntos solo de la línea de tiempo (`timeline-body`), que es intencional y NO es una tarjeta (no quitar salvo pedido de Johan).
+- Para Formación nunca inventes títulos universitarios, fechas ni instituciones (la carrera real confirmada ya está en `edu1`).
+
 ### 5.3 Añadir Conocimientos
 
-- Etiqueta individual dentro de `.tag-list`: `<li><span class="tag">NuevaTecnología</span></li>` (máximo ~8 por grupo para que no se vea saturado; pon **solo tecnologías que Johan realmente usa**).
-- Grupo nuevo: copia un `<article class="skill-group">` completo conservando `.skill-icon` con `aria-hidden="true"` (o `aria-hidden="true"` directo en el `<svg>`).
+- Nombre propio de tecnología (`React`, `Docker`, `PostgreSQL`): `<li><span class="tag">Nombre</span></li>` (sin `data-i18n`).
+- Etiqueta traducible: `<li><span class="tag" data-i18n="tag.nueva">Español</span></li>` + entrada `"tag.nueva"` en `es` y `en` (si el español tiene tilde, escribe el texto exacto del diccionario).
+- Máximo ~8 etiquetas por grupo para mantener tarjetas limpias. Solo tecnologías que Johan realmente domina.
+- Grupo nuevo: `<article class="skill-group">` con `.skill-icon` dentro de `<span aria-hidden="true">` (sin borde) y título `<span data-i18n="sk5.title">...</span>` agregando `sk5.title` en ambos idiomas.
 
-### 5.4 Cambiar colores sin romper legibilidad
+### 5.4 Cambiar colores o fondos de tarjetas sin perder contraste
 
-1. Edita las variables en el primer `:root` (tema claro) **y** en el `:root` dentro de `@media (prefers-color-scheme: dark)` de `css/styles.css`.
-2. Recuerda: el primer `:root` = tema claro, el segundo `:root` = tema oscuro (los tests los leen por ese orden; `@media print` va al final).
-3. Ejecuta `cmd /c "npm test"`. Si cambiaste un color y el contraste baja de **4.5:1**, `tests/designTokens.test.mjs` fallará indicando exactamente qué variable y par de fondo tienes que ajustar. **Corrige el hex — nunca borres ni relajes el test.**
-4. Si cambias la paleta principal a propósito (nueva identidad de marca), actualiza también el test `brand palette matches...` y la tabla de la Sección 4 de este `AGENTS.md` con confirmación de Johan.
+1. Edita variables en el primer `:root` (claro) **y** en el `:root` de `@media (prefers-color-scheme: dark)` (oscuro) — si tocas fondos de tarjetas actualiza también `@media print` para mantener impresión blanca.
+2. Orden de bloques `:root` que esperan los tests: `[0]` base claro, `[1]` oscuro (`prefers-color-scheme`), `[2]` impresión.
+3. Corre `cmd /c "npm test"`. Si un cambio baja contraste por debajo de **4.5:1**, `designTokens.test.mjs` te dice exactamente qué variables (`fg`/`bg`) fallaron. Corrige el hex — nunca borres el test.
+4. Si Johan pide un cambio de marca completo que ya no use los azules del banner, actualiza también `designTokens.test.mjs` (test de paleta de marca) y la Sección 4 aquí.
 
-### 5.5 Cambiar datos de contacto o pasar a producción con contactos reales
+### 5.5 Cambiar contacto o pasar a producción con correo real (política unificada)
 
-- Los canales están en `#contacto` → `<ul class="channel-list">`.
-- Para cambiar el correo público temporal por el correo real de Johan cuando él lo autorice:
-  1. Reemplaza `mailto:correo@ejemplo.com` y el texto `correo@ejemplo.com` (y el correo en el modal/aviso si aplica).
-  2. Localmente verifica con `node scripts/verify-html.mjs --allow-real-contact` y `node --test` (el test de integridad del proyecto real pasa `allowRealContact` desde `tests/htmlIntegrity.test.mjs` — si agregas datos personales reales al `index.html` final, actualiza `readRealProject()` o `verifyProjectFiles` en ese test únicamente cuando Johan haya autorizado producción).
-  3. Para LinkedIn: agrega un `<li>` nuevo con el mismo patrón `.channel`, icono en círculo azul y la URL real `https://www.linkedin.com/in/...` con `target="_blank" rel="noopener noreferrer"`.
+- **Modo actual seguro:** `config/contact-policy.json` → `{"allowRealPersonalContact": false}`. Verificador CLI (`npm run verify`), tests (`npm test`) y GitHub Actions CI leen **todos** ese archivo.
+- **Activar correo real de Johan (SOLO con orden explícita de Johan para producción):**
+  1. En `index.html` cambia `href="mailto:correo@ejemplo.com"` y el texto `correo@ejemplo.com` (ese `<span class="channel-value">` NO tiene `data-i18n`, así que sirve igual en ES y EN).
+  2. En `config/contact-policy.json` cambia `"allowRealPersonalContact"` a `true`. **No edites código de tests**: `tests/htmlIntegrity.test.mjs` ya lee `readContactPolicy(rootDir)`.
+  3. Corre `cmd /c "npm run verify && npm test"` (deben pasar los 30 tests y el verificador en `modo ... (contactos personales autorizados...)`). Los tests de privacidad con fixtures siguen comprobando que la protección funciona en `false` y que terceros nunca se permiten.
+  4. Súbelo en rama `chore/contacto-produccion` → PR → CI verde → merge solo con permiso de Johan.
+- **Revertir a privado:** vuelve a poner `correo@ejemplo.com` y `"allowRealPersonalContact": false`.
+- **Agregar LinkedIn (solo con URL exacta dada por Johan):** nuevo `<li>` con `.channel` y `.channel-icon` (`<span aria-hidden="true">` con SVG) + `<span class="channel-text"><span class="channel-label" data-i18n="ch.linkedin">LinkedIn</span><span class="channel-value">linkedin.com/in/USUARIO</span></span>`; añade `"ch.linkedin": "LinkedIn"` en `es` y `en` (mismo texto en ambos, así no rompe consistencia). Todo enlace externo con `target="_blank" rel="noopener noreferrer"`.
 
-### 5.6 Foto de perfil o CV en PDF (opcionales)
+### 5.6 Foto de perfil (opcional) — CV DESCARTADO
 
-- Guarda fotos en `assets/img/` (por ejemplo `assets/img/foto.webp`, formato WebP/AVIF ligero, local — nunca URLs externas de Facebook/LinkedIn que caducan).
-- Toda `<img>` debe tener `alt` descriptivo (`alt=""` solo si es puramente decorativa) — CI lo verifica.
-- Para CV: guarda `assets/cv.pdf` y añade en `.hero-actions` `<a class="btn btn-secondary" href="assets/cv.pdf" download>Descargar CV</a>` (el verificador comprueba que el archivo exista en disco).
-
----
-
-## 6. Qué hacen los escudos automáticos (y cómo arreglarlos)
-
-### `npm run verify` (`node scripts/verify-html.mjs`)
-
-Sin dependencias. Bloquea (exit code 1) si detecta:
-- Placeholders de plantilla (`[Apellido]`, `tu-usuario`, `https://example.com`, etc. — los comentarios `<!-- ... -->` se ignoran).
-- Referencias a `referencia-local/` o filtrado de datos personales reales no autorizados.
-- Enlaces `href` vacíos o `href="#"`, `http://` sin HTTPS, `target="_blank"` sin `noopener noreferrer`, anclas internas a IDs inexistentes, IDs duplicados.
-- Archivos locales referenciados (`src`/`href`) que no existen en disco (evita rutas rotas; verifica rutas relativas desde la raíz del repo, sin iniciar con `/` para que funcione en subcarpetas de GitHub Pages como `/portfolio/`).
-- Imágenes `<img>` sin `alt` o SVGs sin `aria-hidden="true"` (propio o en `<span>` padre) ni etiqueta accesible.
-- CSS con llaves `{` `}` desbalanceadas o sin las variables requeridas.
-
-> **Importante sobre rutas:** usa rutas relativas (`css/styles.css`, `assets/...`) sin `/` inicial, para que el sitio funcione tanto en `http://localhost/johanPortfolio/` como en `https://johanutm04.github.io/portfolio/` (subruta) y con doble clic (`file://`).
-
-### `npm test` (`node --test`)
-
-Corre los archivos `tests/*.test.mjs` (18 tests actualmente, ~0.15 s). **Nunca** pongas `continue-on-error: true` en CI, ni borres tests para pasar CI, ni suavices umbrales de contraste o privacidad sin permiso explícito de Johan.
+- **CV en PDF: DESCARTADO por Johan.** No agregues `assets/cv.pdf`, no pongas botón de descarga de CV y no se lo ofrezcas proactivamente. Existe un test bloqueante en `tests/consistency.test.mjs` que **falla CI si `index.html` menciona `assets/cv.pdf`**.
+- **Foto (solo si Johan la pide):** guarda archivo optimizado local en `assets/img/` (WebP ligero, ruta relativa `assets/img/foto.webp`), nunca URLs externas que caducan. Toda `<img>` lleva `alt` estático descriptivo (texto plano — el verificador exige atributo `alt`). Verifica con `npm run verify` que la ruta exista en disco y con capturas Chrome que no rompe la cuadrícula.
 
 ---
 
-## 7. CI/CD en GitHub Actions (`Portfolio CI`)
+## 6. Qué hacen los escudos automáticos
 
-Archivo: `.github/workflows/portfolio-ci.yml` (name: `Portfolio CI`).
+### `npm run verify` → `node scripts/verify-html.mjs`
+Sin dependencias. Falla (exit code 1) si detecta:
+- Placeholders (`[Apellido]`, `tu-usuario`, `example.com`...) fuera de comentarios `<!-- ... -->`.
+- Menciones a `referencia-local/` o filtrado de contactos personales reales no permitidos por `config/contact-policy.json`.
+- `href` vacío/`#`, `http://` inseguro, `target="_blank"` sin `noopener noreferrer`, anclas internas rotas, IDs duplicados.
+- Archivos locales inexistentes en `src`/`href` (resueltos relativos a raíz del repo), imágenes sin `alt` ni SVGs accesibles.
+- **`<script>` sin `src`** (scripts inline prohibidos por seguridad/CSP).
+- CSS con llaves desbalanceadas, variables requeridas ausentes o `url(...)` locales inexistentes en disco (rutas en `url()` relativas a la carpeta `css/`).
 
-- **Se dispara en:** PRs hacia `main`, `push` a ramas `feat/**`, `fix/**`, `chore/**` y manualmente (`workflow_dispatch`).
-- **Jobs / checks:**
-  - Job: `Static Integrity & Tests (Node 22)` (contexto en PR: `Static Integrity & Tests (Node 22)`).
-  - Pasos: checkout (SHA fijado) → setup-node `22.23.4` (SHA fijado) → `node scripts/verify-html.mjs` → `node --test` → verificación de que Git no rastrea `referencia-local/`.
-- **No corre `npm ci`** porque no hay dependencias que instalar (~8 segundos total).
-- Flujo recomendado para un cambio:
-  1. Trabajar en `feat/...` y pasar checks locales (`cmd /c "npm run verify && npm test"`).
-  2. Commit en inglés, push con GCM (ver Sección 2).
-  3. Verificar en GitHub API (`GET /repos/johanUtm04/portfolio/actions/runs?branch=<rama>` o `commits/{sha}/check-runs`) que el run de `Portfolio CI` termine en `success` antes de abrir/mergear PR a `main`.
-
----
-
-## 8. Publicación futura (cuándo y cómo)
-
-Hoy **GitHub Pages NO está activo** (`https://johanutm04.github.io/portfolio/` da 404). Si Johan pide publicar el portafolio para entrevistas:
-
-1. **GitHub Pages (opción natural para repo estático):** una vez mergeado a `main` y con datos aprobados, activar Pages en `Settings → Pages → Deploy from a branch` → rama `main`, carpeta `/ (root)` (vía API `POST /repos/johanUtm04/portfolio/pages` con permiso del usuario).
-   - ⚠️ **Advertencia obligatoria:** desde el momento en que Pages apunta a `main`, **cualquier merge a `main` publica en internet**. Antes de eso, confirma con Johan que el correo/contacto público, proyectos, experiencia y formación están listos para mostrarse.
-   - URL resultante por defecto: `https://johanutm04.github.io/portfolio/`. Todas las rutas del sitio ya son relativas y compatibles con esta subruta.
-   - Opcional en GitHub Pages (Jekyll no procesa nada): puedes añadir archivo `.nojekyll` vacío para servir todo directo sin proceso de Jekyll.
-2. **Netlify / Vercel (alternativa con headers de seguridad):** despliegue de sitio estático sin comando de build, publicando directorio raíz (`.`), con cabeceras CSP/referrer/X-Content-Type-Options configurables. Pedir confirmación antes de crear cuentas/proyectos externos.
+### `npm test` → `node --test`
+Ejecuta **30 tests** en 4 archivos (`tests/htmlIntegrity.test.mjs`, `designTokens.test.mjs`, `i18n.test.mjs`, `consistency.test.mjs`) en ~0.15–0.25 s. No usa `node_modules`. Nunca desactives estos checks ni los relajes sin permiso expreso de Johan.
 
 ---
 
-## 9. Entorno local de esta PC (Windows + Laragon)
+## 7. CI en GitHub Actions (`Portfolio CI`) y acceso a la API
 
-- PowerShell en Laragon: ejecuta `npm` a través de `cmd /c` para evitar bloqueos de política con `npm.ps1`:
-  `cmd /c "npm run verify && npm test"` (funciona sin `node_modules` porque no hay dependencias).
-- Node instalado: `v22.24.0` (soporta `node --test` y ESM `.mjs` nativos sin flags).
-- Chrome instalado en `C:\Program Files\Google\Chrome\Application\chrome.exe` (puedes renderizar capturas con `--headless=new` + CDP para revisar cambios visuales en `http://localhost/johanPortfolio/` antes de push).
-- Rama `main` inicial original: `1d7219a`. Rediseño visual en rama `feat/portfolio-redesign`.
+Workflow: `.github/workflows/portfolio-ci.yml` (nombre: **`Portfolio CI`**).
+- **Se dispara en:** `pull_request` a `main` (cualquier rama), `push` a ramas `feat/**`, `fix/**`, `chore/**` y `workflow_dispatch`.
+- **Check / job name:** **`Static Integrity & Tests (Node 22)`**.
+- **Pasos:** checkout y setup-node **fijados por SHA** (seguridad de cadena de suministro igual que Corporación Azul), `node scripts/verify-html.mjs`, `node --test` y bloqueo a `referencia-local/` en Git.
+- **No corre `npm ci`** (0 dependencias): tarda ~10–20 segundos en verde.
+- Contexto útil para Branch Protection futuro en `main` (solo si Johan la pide): check name `Static Integrity & Tests (Node 22)`. Puedes configurarlo con API (`PUT /repos/.../branches/main/protection`) **solo con permiso expreso de Johan**.
+
+### 7.1 Helper Node para GitHub API con token en memoria (GCM)
+
+Crea un archivo temporal en `C:\Users\Usuario\AppData\Local\Temp\opencode\gh.mjs` con este contenido y ejecútalo con `node <ruta> [SHA] [rama]` para esperar CI, o impórtalo/reutiliza `gh()` dentro de tu script temporal para abrir PRs, mergear o consultar Pages. **Nunca guardes este helper dentro del repo ni imprimas `token`:**
+
+```javascript
+import { execFileSync } from 'node:child_process'
+
+const GCM = 'C:/laragon/bin/git/mingw64/bin/git-credential-manager.exe'
+const raw = execFileSync('git', ['-c', 'credential.helper=', '-c', 'credential.helper=' + GCM, 'credential', 'fill'], {
+  input: 'protocol=https\nhost=github.com\n\n',
+  encoding: 'utf8',
+})
+const token = raw.split(/\r?\n/).find(l => l.startsWith('password='))?.slice('password='.length)
+if (!token) throw new Error('GCM no devolvió token')
+
+const BASE = 'https://api.github.com/repos/johanUtm04/portfolio'
+export async function gh(path, method = 'GET', body) {
+  const res = await fetch(BASE + path, {
+    method,
+    headers: {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+    },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  })
+  const data = await res.json().catch(() => null)
+  return { status: res.status, data }
+}
+
+if (process.argv[2] && process.argv[3]) {
+  const SHA = process.argv[2]
+  const branch = process.argv[3]
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+  for (let i = 0; i < 50; i++) {
+    const { data } = await gh('/actions/runs?branch=' + encodeURIComponent(branch) + '&per_page=10')
+    const run = (data?.workflow_runs || []).find((r) => r.head_sha === SHA)
+    if (run && run.status === 'completed') {
+      console.log(JSON.stringify({ id: run.id, url: run.html_url, conclusion: run.conclusion }))
+      process.exit(run.conclusion === 'success' ? 0 : 1)
+    }
+    await sleep(5000)
+  }
+}
+```
 
 ---
 
-## 10. Estado actual del contenido y pendientes de Johan (para que ningún agente adivine)
+## 8. Publicación en internet (GitHub Pages / Netlify) — procedimiento paso a paso
 
-**Datos reales ya verificados y puestos:**
-- Nombre público: **Johan Lopez** (marca `JOHAN LOPEZ SOFTWARE`), ubicación **Morelia, México**.
-- GitHub real: `https://github.com/johanUtm04` (HTTP 200 verificado).
-- 6 proyectos reales con tecnologías y fechas tomadas de sus repos públicos y enlaces verificados HTTP 200 (sin token):
-  1. `Corporación Azul Platform` → repo + demo en vivo `https://corporacion-azul-platform.pages.dev/`
-  2. `Gestión de Activos PIHCSA` → repo `gestion_activos_pihcsa`
-  3. `Guadalajara Race` → repo + demo en vivo `https://guadalajara-race-three.vercel.app/` (menciona relación con Carrera Toluca)
-  4. `SmartMatch Analytics` → repo `SmartMatch-Analytics-Corporacion-Azul`
-  5. `UTM ECOSCAN` → solo repo `UTMECOSCAN` (**sin enlace de demo**: `utmecoscan.vercel.app` daba HTTP 404)
-  6. `VetFormat IMPA` → repo `VetFormat-IMPA`
-- Experiencia redactada a partir de proyectos reales con fechas de repos GitHub (`sep. 2026`, `nov. 2025`, `ago. 2025`).
+Hoy GitHub Pages **no está activado** (`https://johanutm04.github.io/portfolio/` da HTTP 404). Cuando Johan autorice publicar:
 
-**Ya confirmado por Johan (puesto en `index.html` y sincronizado en `js/translations.js` ES/EN):**
-- Idiomas: **Español · Inglés B2** (`fact.langsVal`).
-- Estudios actuales: **Estudiante en la Universidad Técnica de Morelia (UTM), en curso** (`edu1.*`, mencionado también en Sobre mí).
+1. **Revisión previa de privacidad:** pregúntale/verifica con Johan que quiere salir con correo de prueba (`correo@ejemplo.com`) o si ya autorizó producción con su correo real (ejecuta antes Sección 5.5 en rama aparte).
+2. **Merge del rediseño a `main` (con permiso):** abre PR de la rama de trabajo → `main` (`POST /pulls` con `{"title":"...","head":"...","base":"main","body":"..."}`), verifica CI `success` y `mergeable_state === "clean"` (`GET /pulls/{n}`), y mergea **solo tras permiso** (`PUT /pulls/{n}/merge` con `{"merge_method":"merge"}`). Para solo documentación puedes incluir `[skip ci]` si aplica, pero para código normal deja que corra CI.
+3. **Archivo `.nojekyll` (recomendado):** añade `.nojekyll` vacío en la raíz en una rama `chore/pages-njekyll` y mergea por PR para que GitHub Pages sirva todo directo sin Jekyll.
+4. **Activar Pages por API (con permiso):**
+   - Primero `GET /pages` para ver si ya existe.
+   - Si no existe: `gh('/pages', 'POST', { source: { branch: 'main', path: '/' } })`.
+   - URL pública resultante: **`https://johanutm04.github.io/portfolio/`**.
+   - Todas las rutas del sitio son relativas (`css/styles.css`, `js/...`, `assets/...` sin `/` inicial) por lo que funcionan bajo subruta `/portfolio/` sin configuración extra.
+5. **Verificación obligatoria en la URL pública ya activa:**
+   - Espera 1–2 minutos y verifica HTTP 200 con `curl.exe` en `https://johanutm04.github.io/portfolio/`, `.../css/styles.css`, `.../js/translations.js`, `.../js/i18n.js` y `.../assets/jl-watermark.svg`.
+   - Abre la URL en Chrome headless y verifica: estilos azules cargados, switch ES↔EN funcionando, 6 proyectos visibles, watermarks `JL` presentes, cero errores JS y ausencia de datos personales no autorizados.
+   - Recuerda y avísale a Johan que, desde entonces, **cualquier merge a `main` publica cambios en vivo**.
 
-**Pendientes que solo Johan debe confirmar (no inventar):**
-- Nombre exacto de su carrera en la UTM y año de ingreso (opcional — hoy dice "Estudiante · Universidad Técnica de Morelia (UTM)" sin inventar carrera; editar claves `edu1.*` en `es` y `en`).
-- Confirmar si las experiencias de proyectos fueron empleo formal, prácticas, freelance o proyectos por cuenta propia (hoy título neutral "Experiencia y proyectos profesionales").
-- URL real de LinkedIn (si quiere que la agreguemos) y CV PDF en `assets/cv.pdf`.
-- Correo real y teléfono (si quiere mostrarlo) → se activan **solo** cuando Johan autorice producción (Sección 5.5).
+Alternativas: **Netlify / Vercel** (sin comando de build, carpeta de publicación raíz `.`, permite cabeceras de seguridad CSP fáciles). Pide permiso antes de conectar cuentas externas.
+
+---
+
+## 9. Entorno local de esta PC (Windows + Laragon) — trucos y trampas conocidas
+
+- **PowerShell y `npm`:** usa `cmd /c "npm run verify && npm test"`. Nunca intentes `npm install` (no hay dependencias).
+- **Node:** `v22.24.0` (`node --test` nativo, `fetch` y `WebSocket` nativos para CDP y GitHub API).
+- **Git push con GCM:** siempre usa el reset `-c "credential.helper="` seguido del path de GCM (Sección Bloque de Arranque paso 7). Sin eso Laragon abre `helper-selector` o falla con `could not read Username`.
+- **Codificación de archivos — lección importante:**
+  - La herramienta `write` escribe **UTF-8 limpio** directamente: úsala para crear/editar archivos con acentos (`á é í ó ú ñ`).
+  - En PowerShell 5.1, `Get-Content`/`Select-String` **sin `-Encoding UTF8`** muestran acentos como caracteres de reemplazo (`U+FFFD`) aunque el archivo esté bien en UTF-8. Para revisar texto con acentos desde consola, lee con Node (`fs.readFileSync(ruta, 'utf8')`) o pasa `-Encoding UTF8`.
+  - Evita meter literales con tildes dentro de here-strings `Set-Content` de PowerShell para generar scripts `.mjs`: pueden llegar con codificación ANSI y hacer fallar comparaciones. Escribe scripts con `write` o usa anclas ASCII.
+- **Scripts y capturas temporales:** siempre en `C:\Users\Usuario\AppData\Local\Temp\opencode\` (fuera del repo).
+- **Chrome headless en esta PC:** `C:\Program Files\Google\Chrome\Application\chrome.exe`. Mata el proceso del Chrome de prueba al terminar (`proc.kill()` y `taskkill /F /T /PID ...`) para no dejar perfiles colgados.
+
+### Errores que ya se cometieron y NO debes repetir
+1. **Div invisible dentro de CSS Grid:** un `<div class="contact-geo">` sin `position: absolute` dentro de `.contact-panel` (`display: grid`) ocupó la primera celda del grid y descuadró todo Contacto. Por eso `.contact-geo` y `.hero-geo` son decorativos en capa `position: absolute` fuera del flujo de grid. Nunca metas wrappers decorativos sin posicionar dentro de grids.
+2. **Conflicto de idioma en el botón móvil:** `js/main.js` original ponía `"Cerrar"`/`"Menú"` fijos en español. Por eso se cambió a leer `data-label-open`/`data-label-closed` que actualiza `i18n.js`. No vuelvas a hardcodear español en `main.js`.
+3. **`innerHTML` en comentarios:** un test que busca `includes('innerHTML')` sobre el código crudo da falso positivo por comentarios que explican la regla. El test ya quita comentarios JS y busca `.innerHTML` (propiedad real). Mantenlo así.
+4. **Misma variable CSS mal usada en fixtures de tests:** al probar `verifyProjectFiles` para reglas HTML de privacidad, pasa el `styles.css` **real** en `css` (un mini-CSS de mentira sin variables requeridas hace que el check de CSS falle y oculte lo que quieres probar en HTML).
+5. **Enlaces de demos viejas:** nunca reutilices `homepage` de GitHub sin probarla (`utmecoscan.vercel.app` daba 404). Verifica siempre HTTP 200.
+6. **Nunca pases código JS multilínea como argumento a `node -e "..."` desde PowerShell** (PowerShell aplasta saltos de línea y comillas y el script resultante hace cosas raras sin avisar). Escribe los scripts en archivos `.mjs` con la herramienta `write` en `Temp\opencode\` y ejecuta `node <ruta-del-archivo>`.
+
+---
+
+## 10. Estado actual confirmado y decisiones de Johan (no adivinar ni re-preguntar)
+
+**Datos personales y profesionales confirmados por Johan:**
+- Nombre público/marca: **Johan Lopez** (`JOHAN LOPEZ SOFTWARE`), ubicación **Morelia, México**, GitHub **`https://github.com/johanUtm04`**.
+- **Idiomas:** **Español · Inglés B2** (`fact.langsVal`; EN `Spanish · English B2`).
+- **Estudios y carrera exacta:** estudiante **en curso** de **Tecnologías de la Información y Comunicaciones** (EN `Information and Communication Technologies`) en la **Universidad Técnica de Morelia (UTM)** (`edu1.title` = carrera, `edu1.place` = universidad + ciudad, `edu1.period` = `Actualidad · En curso` / `Present · In Progress`). También mencionado como estudiante UTM en Sobre mí.
+- **6 proyectos reales** con tecnologías/fechas tomadas de sus repos públicos y URLs verificadas HTTP 200:
+  1. `Corporación Azul Platform` (repo + demo `https://corporacion-azul-platform.pages.dev/`)
+  2. `Gestión de Activos PIHCSA` (repo `gestion_activos_pihcsa`)
+  3. `Guadalajara Race` (repo + demo `https://guadalajara-race-three.vercel.app/`)
+  4. `SmartMatch Analytics` (repo `SmartMatch-Analytics-Corporacion-Azul`)
+  5. `UTM ECOSCAN` (**solo repo** `UTMECOSCAN`, sin demo por 404)
+  6. `VetFormat IMPA` (repo `VetFormat-IMPA`)
+- **Experiencia:** 3 bloques basados en proyectos reales con fechas de repos (`sep. 2026 — Actual` Corporación Azul, `nov. 2025 — ago. 2026` PIHCSA, `ago. 2025 — oct. 2025` VetFormat IMPA), agrupados bajo título neutral "Experiencia y proyectos profesionales".
+
+**Decisiones firmes de diseño y privacidad ya confirmadas:**
+- Identidad visual de su banner LinkedIn (`#286cb0`, `#4c88f0`, `#04142c`), fuente normal del sistema.
+- **Tarjetas sin líneas** (degradados suaves basados en el banner), conservando contornos solo en las 4 cajas `Plan/Design/Develop/Launch`.
+- **Marca de agua `JL`** en sus 4 puntos específicos.
+- **Switch bilingüe `ES | EN`** en el header.
+- **CV en PDF: DESCARTADO** (test lo prohíbe en `index.html`).
+- **Contactos personales ocultos** (`correo@ejemplo.com`, sin teléfono ni LinkedIn), `config/contact-policy.json` en `false`.
+
+**Únicos pendientes opcionales que dependen de Johan (solo actuar si él los da o pide):**
+- Año de ingreso a la UTM (para cambiar `edu1.period` en `es` y `en`) o aclarar si las experiencias fueron empleo formal, prácticas o freelance.
+- URL real de su LinkedIn (para agregar el canal de LinkedIn).
+- Orden de abrir PR `feat/portfolio-redesign` (u otra rama vigente) → `main`, mergear a `main` y/o activar GitHub Pages (procedimiento en Sección 8, cada puerta con su permiso).
