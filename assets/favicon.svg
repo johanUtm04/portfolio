@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .mark { fill: #0e6b4c; }
+    .letter { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .mark { fill: #43c08f; }
+      .letter { fill: #0c1f17; }
+    }
+  </style>
+  <rect class="mark" width="64" height="64" rx="14"/>
+  <text class="letter" x="32" y="45" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="38" font-weight="800" text-anchor="middle">J</text>
+</svg>
