@@ -103,6 +103,6 @@ Lee **`AGENTS.md`** empezando por la sección **`⚡ BLOQUE DE ARRANQUE — LEER
 - **Idiomas mostrados:** `Español · Inglés Intermedio 3`.
 - **CV en PDF:** **descartado por el autor** (no agregar; bloqueado por test).
 - **Contactos públicos por ahora:** correo de prueba `correo@ejemplo.com`, GitHub real y ubicación; sin teléfono ni LinkedIn.
-- **Git:** el rediseño está en rama `feat/portfolio-redesign` (con `Portfolio CI` en verde). `main` sigue sin tocarse hasta que Johan autorice PR y merge; GitHub Pages aún no está activado.
+- **En vivo (GitHub Pages):** publicado desde la rama `feat/portfolio-redesign` en **https://johanutm04.github.io/portfolio/** (con `.nojekyll`; cada push a esa rama actualiza el sitio en 1–2 min). `main` sigue en su commit original hasta que Johan autorice PR y merge.
 
 Datos opcionales que Johan podría aportar más adelante si desea: mostrar equivalencia B2 junto a Intermedio 3, fecha de titulación en vez de "Título obtenido", modalidad laboral de proyectos (empleo formal/prácticas/freelance), o su URL exacta de LinkedIn.

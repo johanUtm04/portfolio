@@ -112,7 +112,7 @@ Portafolio personal de una página (`one-page`) de **Johan Lopez** (Morelia, Mé
   2. Doble clic en `index.html` (`file:///C:/laragon/www/johanPortfolio/index.html`) — por eso los scripts del navegador son **scripts clásicos** y no módulos `type="module"` (los módulos ES fallan por CORS en `file://`).
   3. `http://johanportfolio.test` (si el host virtual existe en Laragon).
 - **Repo GitHub público:** `https://github.com/johanUtm04/portfolio.git`.
-- **Estado de publicación:** GitHub Pages NO activo al escribir este documento (`https://johanutm04.github.io/portfolio/` da HTTP 404). Aun así, **nunca hagas push a `main` sin permiso** porque Johan puede activar Pages sobre `main`.
+- **Estado de publicación:** GitHub Pages **ACTIVO** sirviendo la rama **`feat/portfolio-redesign`** en `https://johanutm04.github.io/portfolio/` (cada push a esa rama publica en vivo). `main` sigue sin publicarse y **nunca hagas push a `main` sin permiso**.
 
 ### Mapa de archivos completo
 
@@ -385,26 +385,26 @@ if (process.argv[2] && process.argv[3]) {
 
 ---
 
-## 8. Publicación en internet (GitHub Pages / Netlify) — procedimiento paso a paso
+## 8. Publicación en internet (GitHub Pages / Netlify) — estado y procedimiento
 
-Hoy GitHub Pages **no está activado** (`https://johanutm04.github.io/portfolio/` da HTTP 404). Cuando Johan autorice publicar:
+**Estado actual (publicado por confirmación de Johan):**
+GitHub Pages está **ACTIVO** con fuente en la rama **`feat/portfolio-redesign`** (carpeta `/ (root)`, archivo `.nojekyll` presente). URL pública: **`https://johanutm04.github.io/portfolio/`**.
 
-1. **Revisión previa de privacidad:** pregúntale/verifica con Johan que quiere salir con correo de prueba (`correo@ejemplo.com`) o si ya autorizó producción con su correo real (ejecuta antes Sección 5.5 en rama aparte).
-2. **Merge del rediseño a `main` (con permiso):** abre PR de la rama de trabajo → `main` (`POST /pulls` con `{"title":"...","head":"...","base":"main","body":"..."}`), verifica CI `success` y `mergeable_state === "clean"` (`GET /pulls/{n}`), y mergea **solo tras permiso** (`PUT /pulls/{n}/merge` con `{"merge_method":"merge"}`). Para solo documentación puedes incluir `[skip ci]` si aplica, pero para código normal deja que corra CI.
-3. **Archivo `.nojekyll` (recomendado):** añade `.nojekyll` vacío en la raíz en una rama `chore/pages-njekyll` y mergea por PR para que GitHub Pages sirva todo directo sin Jekyll.
-4. **Activar Pages por API (con permiso):**
-   - Primero `GET /pages` para ver si ya existe.
-   - Si no existe: `gh('/pages', 'POST', { source: { branch: 'main', path: '/' } })`.
-   - URL pública resultante: **`https://johanutm04.github.io/portfolio/`**.
-   - Todas las rutas del sitio son relativas (`css/styles.css`, `js/...`, `assets/...` sin `/` inicial) por lo que funcionan bajo subruta `/portfolio/` sin configuración extra.
-5. **Verificación obligatoria en la URL pública ya activa:**
-   - Espera 1–2 minutos y verifica HTTP 200 con `curl.exe` en `https://johanutm04.github.io/portfolio/`, `.../css/styles.css`, `.../js/translations.js`, `.../js/i18n.js` y `.../assets/jl-watermark.svg`.
-   - Abre la URL en Chrome headless y verifica: estilos azules cargados, switch ES↔EN funcionando, 6 proyectos visibles, watermarks `JL` presentes, cero errores JS y ausencia de datos personales no autorizados.
-   - Recuerda y avísale a Johan que, desde entonces, **cualquier merge a `main` publica cambios en vivo**.
+### Reglas mientras Pages apunte a `feat/portfolio-redesign`
+1. **Cada push a `feat/portfolio-redesign` publica en vivo automáticamente en 1–2 min.** Por eso: nunca pushees a esa rama sin haber corrido `cmd /c "npm run verify && npm test"` en verde y verificado visualmente en Chrome.
+2. La configuración de privacidad actual se mantiene (correo `correo@ejemplo.com`, `config/contact-policy.json` en `false`) salvo que Johan ordene cambiarla.
+3. Para vigilar builds de Pages desde GitHub API:
+   - `gh('/pages')` → estado de configuración (`source.branch`, `html_url`, `status`).
+   - `gh('/pages/builds/latest')` → `status` (`building`/`queued` → `built`; si `errored` revisa `error.message`).
+   - Además corre el workflow automático de GitHub (`actions/runs` de nombre tipo `pages build and deployment`).
+4. **Verificación en vivo obligatoria tras cada publicación:** comprobar con `fetch`/`curl.exe` (sin caché) HTTP 200 en `https://johanutm04.github.io/portfolio/`, `.../css/styles.css`, `.../js/translations.js`, `.../assets/jl-watermark.svg`, y abrir la URL en Chrome headless verificando carga de estilos, switch ES↔EN, 6 proyectos, watermarks `JL`, cero errores JS y ausencia de datos reales no autorizados.
+
+### Si Johan pide mover la fuente de Pages a `main` (procedimiento futuro, con permiso)
+1. Preguntar/verificar si saldrá con correo de prueba o si autorizó contactos reales (Sección 5.5).
+2. Abrir PR de `feat/portfolio-redesign` → `main` (incluye `.nojekyll` en el mismo PR), exigir CI `success` y `mergeable_state === "clean"` y mergear **solo con permiso explícito** (`gh('/pulls/' + n + '/merge', 'PUT', { merge_method: 'merge' })`).
+3. Cambiar fuente de Pages a `main` con permiso: `gh('/pages', 'PUT', { source: { branch: 'main', path: '/' } })` (o `POST /pages` si no existiera). A partir de ahí, cada merge a `main` publicará en vivo.
 
 Alternativas: **Netlify / Vercel** (sin comando de build, carpeta de publicación raíz `.`, permite cabeceras de seguridad CSP fáciles). Pide permiso antes de conectar cuentas externas.
-
----
 
 ## 9. Entorno local de esta PC (Windows + Laragon) — trucos y trampas conocidas
 
@@ -454,4 +454,4 @@ Alternativas: **Netlify / Vercel** (sin comando de build, carpeta de publicació
 **Únicos pendientes opcionales que dependen de Johan (solo actuar si él los pide):**
 - Mostrar "B2" junto a Intermedio 3 si lo desea, o poner año/fecha de titulación en `edu1.period` en vez de `Título obtenido` (siempre en `es` y `en` sincronizado).
 - Confirmar modalidad de experiencia (empleo formal / prácticas / freelance) o dar URL exacta de LinkedIn.
-- Autorización para abrir PR `feat/portfolio-redesign` → `main`, mergear a `main` y/o activar GitHub Pages (Sección 8 — cada puerta con su permiso explícito).
+- Orden de abrir PR `feat/portfolio-redesign` → `main` y mergear a `main`, y (opcional) mover fuente de GitHub Pages (ya publicado desde `feat/portfolio-redesign` en `https://johanutm04.github.io/portfolio/`) hacia `main` — cada puerta con permiso explícito (Sección 8).
