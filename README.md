@@ -1,6 +1,6 @@
 # Portafolio de Johan Lopez · Software
 
-Portafolio web personal de **Johan Lopez** — desarrollador web full-stack en Morelia, México, estudiante en curso de **Tecnologías de la Información y Comunicaciones** en la **Universidad Técnica de Morelia (UTM)**.
+Portafolio web personal de **Johan Lopez** — **Ingeniero en Sistemas** y desarrollador web full-stack en Morelia, México, titulado en la **Licenciatura en Ingeniería en Desarrollo y Gestión de Software** por la **Universidad Tecnológica de Morelia (UTM)**. Actualmente estudia **inglés (nivel Intermedio 3)** los **sábados** en la misma UTM.
 
 Hecho a mano con **HTML, CSS y JavaScript puros**: sin frameworks, sin dependencias y sin paso de compilación.
 
@@ -41,7 +41,7 @@ johanPortfolio/
 │   ├── htmlIntegrity.test.mjs     ← Enlaces, privacidad, scripts inline y url() CSS
 │   ├── designTokens.test.mjs      ← Contraste WCAG y paleta del banner
 │   ├── i18n.test.mjs              ← Paridad ES/EN, cobertura de claves y anti-XSS
-│   └── consistency.test.mjs       ← Política de privacidad, sincronía ES y datos confirmados
+│   └── consistency.test.mjs       ← Política de privacidad, sincronía ES, grado titulado y datos confirmados
 ├── .github/workflows/
 │   └── portfolio-ci.yml           ← CI bloqueante en GitHub Actions (Portfolio CI)
 ├── package.json                   ← Solo scripts (0 dependencias: no requiere npm install)
@@ -66,6 +66,7 @@ Qué protegen automáticamente:
 - **Contraste WCAG AA (≥ 4.5:1)** en tema claro y oscuro.
 - **Bilingüe ES/EN consistente:** paridad de claves entre `es` y `en`, cobertura exacta con el HTML sin claves huérfanas y texto inicial en español sincronizado con el diccionario.
 - **Privacidad:** contactos personales bloqueados por defecto según `config/contact-policy.json`, datos de terceros siempre bloqueados, CV descartado y carpeta privada `referencia-local/` fuera de Git y de CI.
+- **Datos personales correctos:** grado titulado (no estudiante de carrera), nombre oficial UTM, curso de inglés Intermedio 3 sábados.
 
 ## Cómo editar contenido y estilos
 
@@ -97,10 +98,11 @@ Lee **`AGENTS.md`** empezando por la sección **`⚡ BLOQUE DE ARRANQUE — LEER
 ## Datos confirmados y estado actual
 
 - **Nombre / marca:** Johan Lopez · `JOHAN LOPEZ SOFTWARE` — Morelia, México.
-- **Estudios actuales:** carrera en **Tecnologías de la Información y Comunicaciones**, en curso en la **Universidad Técnica de Morelia (UTM)**.
-- **Idiomas:** `Español · Inglés B2`.
-- **CV en PDF:** **descartado por el autor** (no agregar).
+- **Título profesional (titulado):** **Ingeniero en Sistemas** — **Licenciatura en Ingeniería en Desarrollo y Gestión de Software**, Universidad Tecnológica de Morelia (UTM).
+- **En curso (solo inglés):** **Inglés nivel Intermedio 3** los **sábados** en la UTM (escala UTM: Principiante 1–3, Intermedio 1–3, Avanzado 1–3).
+- **Idiomas mostrados:** `Español · Inglés Intermedio 3`.
+- **CV en PDF:** **descartado por el autor** (no agregar; bloqueado por test).
 - **Contactos públicos por ahora:** correo de prueba `correo@ejemplo.com`, GitHub real y ubicación; sin teléfono ni LinkedIn.
 - **Git:** el rediseño está en rama `feat/portfolio-redesign` (con `Portfolio CI` en verde). `main` sigue sin tocarse hasta que Johan autorice PR y merge; GitHub Pages aún no está activado.
 
-Datos opcionales que Johan podría aportar más adelante si desea: año de ingreso a la UTM, confirmar si experiencias fueron empleo formal/prácticas/freelance, o su URL exacta de LinkedIn.
+Datos opcionales que Johan podría aportar más adelante si desea: mostrar equivalencia B2 junto a Intermedio 3, fecha de titulación en vez de "Título obtenido", modalidad laboral de proyectos (empleo formal/prácticas/freelance), o su URL exacta de LinkedIn.

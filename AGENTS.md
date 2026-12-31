@@ -103,7 +103,7 @@ git -c "credential.helper=" -c "credential.helper=C:/laragon/bin/git/mingw64/bin
 
 ## 1. Qué es este proyecto (arquitectura y mapa de archivos)
 
-Portafolio personal de una página (`one-page`) de **Johan Lopez** (Morelia, México), desarrollador web full-stack, estudiante en la **Universidad Técnica de Morelia (UTM)**.
+Portafolio personal de una página (`one-page`) de **Johan Lopez** (Morelia, México), Ingeniero en Sistemas** titulado en la **Licenciatura en Ingeniería en Desarrollo y Gestión de Software** por la **Universidad Tecnológica de Morelia (UTM)** (además estudia inglés nivel Intermedio 3 los sábados en la misma UTM).
 
 - **Stack:** HTML semántico + CSS moderno + JavaScript clásico (`vanilla JS`).
 - **Cero dependencias y cero build:** NO usa frameworks ni bundler. **`package.json` solo contiene scripts** (`test` → `node --test` y `verify` → `node scripts/verify-html.mjs`). Nunca agregues dependencias sin permiso expreso de Johan.
@@ -132,7 +132,7 @@ Portafolio personal de una página (`one-page`) de **Johan Lopez** (Morelia, Mé
 | `tests/htmlIntegrity.test.mjs` | Integridad HTML/CSS, privacidad, scripts inline, `url()` CSS y proyecto real según `readContactPolicy`. |
 | `tests/designTokens.test.mjs` | Contraste WCAG AA ≥ 4.5:1 en claro y oscuro, paleta azul del banner, fuente normal sin Google Fonts. |
 | `tests/i18n.test.mjs` | Paridad de claves `es`/`en`, valores planos sin HTML, cobertura exacta con `index.html` (sin huérfanas), sin `.innerHTML` en código JS (ignora comentarios), sin `<script>` inline. |
-| `tests/consistency.test.mjs` | Validez de `config/contact-policy.json`, privacidad de terceros siempre bloqueada, texto inicial ES hoja idéntico a `dict.es`, datos confirmados (B2, carrera TIC UTM) y CV bloqueado. |
+| `tests/consistency.test.mjs` | Validez de `config/contact-policy.json`, privacidad de terceros siempre bloqueada, texto inicial ES hoja idéntico a `dict.es`, datos confirmados (B2, Licenciatura en Ingeniería en Desarrollo y Gestión de Software UTM) y CV bloqueado. |
 | `.github/workflows/portfolio-ci.yml` | CI `Portfolio CI` (job `Static Integrity & Tests (Node 22)`), acciones fijadas por SHA. Corre `verify`, `node --test` y chequeo de que Git no rastrea `referencia-local/`. |
 | `AGENTS.md` / `README.md` | Guía para agentes (este archivo) y guía humana — mantenerlas sincronizadas. |
 | `referencia-local/` | **CARPETA PRIVADA LOCAL** con `banner-linkedin.png` (contiene el teléfono y Gmail reales de Johan). Protegida en `.git/info/exclude` y en CI. |
@@ -430,28 +430,28 @@ Alternativas: **Netlify / Vercel** (sin comando de build, carpeta de publicació
 
 ## 10. Estado actual confirmado y decisiones de Johan (no adivinar ni re-preguntar)
 
-**Datos personales y profesionales confirmados por Johan:**
-- Nombre público/marca: **Johan Lopez** (`JOHAN LOPEZ SOFTWARE`), ubicación **Morelia, México**, GitHub **`https://github.com/johanUtm04`**.
-- **Idiomas:** **Español · Inglés B2** (`fact.langsVal`; EN `Spanish · English B2`).
-- **Estudios y carrera exacta:** estudiante **en curso** de **Tecnologías de la Información y Comunicaciones** (EN `Information and Communication Technologies`) en la **Universidad Técnica de Morelia (UTM)** (`edu1.title` = carrera, `edu1.place` = universidad + ciudad, `edu1.period` = `Actualidad · En curso` / `Present · In Progress`). También mencionado como estudiante UTM en Sobre mí.
-- **6 proyectos reales** con tecnologías/fechas tomadas de sus repos públicos y URLs verificadas HTTP 200:
-  1. `Corporación Azul Platform` (repo + demo `https://corporacion-azul-platform.pages.dev/`)
-  2. `Gestión de Activos PIHCSA` (repo `gestion_activos_pihcsa`)
-  3. `Guadalajara Race` (repo + demo `https://guadalajara-race-three.vercel.app/`)
-  4. `SmartMatch Analytics` (repo `SmartMatch-Analytics-Corporacion-Azul`)
-  5. `UTM ECOSCAN` (**solo repo** `UTMECOSCAN`, sin demo por 404)
-  6. `VetFormat IMPA` (repo `VetFormat-IMPA`)
-- **Experiencia:** 3 bloques basados en proyectos reales con fechas de repos (`sep. 2026 — Actual` Corporación Azul, `nov. 2025 — ago. 2026` PIHCSA, `ago. 2025 — oct. 2025` VetFormat IMPA), agrupados bajo título neutral "Experiencia y proyectos profesionales".
+**Datos personales y profesionales confirmados por Johan (fuente de verdad):**
+- Nombre/marca: **Johan Lopez** (`JOHAN LOPEZ SOFTWARE`), **Morelia, México**, GitHub **`https://github.com/johanUtm04`**.
+- **Título profesional (YA TITULADO — NO es estudiante de la carrera):** **Ingeniero en Sistemas** — **Licenciatura en Ingeniería en Desarrollo y Gestión de Software**, obtenida en la **Universidad Tecnológica de Morelia (UTM)** (nombre oficial verificado en SEP/ut-morelia.edu.mx: *Universidad **Tecnológica** de Morelia*, NO "Técnica"). Bloques UI:
+  - `edu1` (Formación 1): `period` = `"Título obtenido"` / `"Degree Earned"`, `title` = `"Licenciatura en Ingeniería en Desarrollo y Gestión de Software"` (EN `"Bachelor's Degree in Software Development and Management Engineering"`), `place` = universidad UTM.
+  - `hero.role` = `Ingeniero en Sistemas · Desarrollador web full-stack` (EN `Systems Engineer · Full-Stack Web Developer`); `fact.spec` / `fact.specVal` = `Título profesional` / `Ingeniero en Sistemas`.
+- **Lo que SÍ está en curso — Inglés los sábados en la UTM:** Johan **está estudiando inglés los sábados en la misma Universidad Tecnológica de Morelia (UTM)**, nivel **Intermedio 3** dentro de la escala oficial que él indicó: **Principiante 1, 2 y 3; Intermedio 1, 2 y 3; Avanzado 1, 2 y 3**.
+  - `edu2` (Formación 2): `period` = `"En curso · Sábados"` / `"In Progress · Saturdays"`, `title` = `"Curso de Inglés · Nivel Intermedio 3"` (EN `"English Course · Intermediate Level 3"`), `text` explica su nivel y la escala UTM.
+  - `fact.langsVal` (tarjeta Idiomas) = `"Español · Inglés Intermedio 3"` (EN `"Spanish · English (Intermediate 3)"`). Nota de contexto: antes Johan mencionó "Inglés B2" y luego aclaró con precisión que su nivel en UTM es Intermedio 3 y su estructura de niveles. Dejamos el nivel oficial UTM `Intermedio 3`; **solo** agregar "(B2)" adicional si Johan lo pide.
+  - `edu3` (Formación 3): formación continua autodidacta en desarrollo full-stack (conservada como tercer bloque).
+- **Tests que protegen este estado (`tests/consistency.test.mjs`):** bloquean decir que cursa la carrera de ingeniería ("actualmente curso la carrera", "estudiante en la Universidad", "current student", etc.), bloquean el nombre incorrecto "Universidad Técnica de Morelia", exigen Inglés Intermedio 3 en `edu2` con sábados y bloquean `cv.pdf`. Permiten y requieren el curso de inglés en curso.
+- **Idiomas y nivel:** `Español · Inglés Intermedio 3`.
+- **6 proyectos reales** (enlaces verificados HTTP 200): Corporación Azul Platform (con demo), Gestión de Activos PIHCSA (repo), Guadalajara Race (con demo), SmartMatch Analytics (repo), UTM ECOSCAN (solo repo por demo 404), VetFormat IMPA (repo).
+- **Experiencia profesional:** 3 bloques reales basados en proyectos (Corporación Azul sep. 2026–actual, PIHCSA nov. 2025–ago. 2026, VetFormat IMPA ago.–oct. 2025) bajo título neutral "Experiencia y proyectos profesionales".
 
-**Decisiones firmes de diseño y privacidad ya confirmadas:**
-- Identidad visual de su banner LinkedIn (`#286cb0`, `#4c88f0`, `#04142c`), fuente normal del sistema.
-- **Tarjetas sin líneas** (degradados suaves basados en el banner), conservando contornos solo en las 4 cajas `Plan/Design/Develop/Launch`.
-- **Marca de agua `JL`** en sus 4 puntos específicos.
-- **Switch bilingüe `ES | EN`** en el header.
-- **CV en PDF: DESCARTADO** (test lo prohíbe en `index.html`).
+**Decisiones firmes de diseño y privacidad ya confirmadas (no re-preguntar):**
+- Identidad del banner LinkedIn (`#286cb0`, `#4c88f0`, `#04142c`), fuente normal del sistema, **tarjetas sin líneas** con degradados azules y **marca de agua `JL`** en sus 4 puntos.
+- **Switch bilingüe `ES | EN`** en header.
+- **CV en PDF: DESCARTADO** (bloqueado por test).
 - **Contactos personales ocultos** (`correo@ejemplo.com`, sin teléfono ni LinkedIn), `config/contact-policy.json` en `false`.
+- **`referencia-local/` privada** fuera de Git (banner original con datos reales).
 
-**Únicos pendientes opcionales que dependen de Johan (solo actuar si él los da o pide):**
-- Año de ingreso a la UTM (para cambiar `edu1.period` en `es` y `en`) o aclarar si las experiencias fueron empleo formal, prácticas o freelance.
-- URL real de su LinkedIn (para agregar el canal de LinkedIn).
-- Orden de abrir PR `feat/portfolio-redesign` (u otra rama vigente) → `main`, mergear a `main` y/o activar GitHub Pages (procedimiento en Sección 8, cada puerta con su permiso).
+**Únicos pendientes opcionales que dependen de Johan (solo actuar si él los pide):**
+- Mostrar "B2" junto a Intermedio 3 si lo desea, o poner año/fecha de titulación en `edu1.period` en vez de `Título obtenido` (siempre en `es` y `en` sincronizado).
+- Confirmar modalidad de experiencia (empleo formal / prácticas / freelance) o dar URL exacta de LinkedIn.
+- Autorización para abrir PR `feat/portfolio-redesign` → `main`, mergear a `main` y/o activar GitHub Pages (Sección 8 — cada puerta con su permiso explícito).

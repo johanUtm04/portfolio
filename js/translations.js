@@ -11,9 +11,9 @@
 
   root.JL_TRANSLATIONS = {
     es: {
-      "meta.title": "Johan Lopez · Desarrollador web full-stack",
+      "meta.title": "Johan Lopez · Ingeniero en Sistemas",
       "meta.description":
-        "Johan Lopez · Desarrollador web full-stack en Morelia. Estudiante en la Universidad Técnica de Morelia (UTM). Proyectos con React, TypeScript, Laravel y CI/CD.",
+        "Johan Lopez, Ingeniero en Sistemas y desarrollador web full-stack en Morelia. Titulado en Ingeniería en Desarrollo y Gestión de Software (Universidad Tecnológica de Morelia, UTM). Proyectos con React, TypeScript y Laravel.",
 
       "a11y.skip": "Saltar al contenido",
       "a11y.nav": "Navegación principal",
@@ -33,7 +33,7 @@
       "nav.contacto": "Contacto",
 
       "hero.status": "Disponible para nuevas oportunidades",
-      "hero.role": "Desarrollador web full-stack",
+      "hero.role": "Ingeniero en Sistemas · Desarrollador web full-stack",
       "hero.text":
         "Construyo software confiable para proyectos modernos. Desarrollo aplicaciones web escalables con React, TypeScript y Laravel, integrando APIs, WordPress headless y procesos de CI/CD que llevan cada entrega con calidad.",
       "hero.svc1": "Desarrollo web",
@@ -51,21 +51,21 @@
 
       "about.p1a": "Soy ",
       "about.name": "Johan Lopez",
-      "about.p1b": ", desarrollador web en ",
+      "about.p1b": ", Ingeniero en Sistemas y desarrollador web en ",
       "about.locBold": "Morelia, México",
-      "about.p1c": " y estudiante en la ",
-      "about.utmBold": "Universidad Técnica de Morelia (UTM)",
+      "about.p1c": ", egresado de la ",
+      "about.utmBold": "Universidad Tecnológica de Morelia (UTM)",
       "about.p1d":
-        ". Me apasiona resolver problemas reales con software mantenible y escalable. Combino mi formación universitaria actual con el desarrollo de plataformas empresariales usando React, TypeScript, Laravel, MySQL y WordPress como CMS headless.",
+        ". Me apasiona resolver problemas reales con software mantenible y escalable. Apliqué mi formación en Ingeniería en Desarrollo y Gestión de Software en plataformas empresariales usando React, TypeScript, Laravel, MySQL y WordPress como CMS headless.",
       "about.p2":
         "Trabajo con un enfoque ordenado y orientado a entregas: control de versiones con Git, revisión de calidad mediante integración continua, pruebas y seguridad, y diseño cuidado para que lo técnico se traduzca en experiencias claras para quien las usa.",
 
       "fact.loc": "Ubicación",
       "fact.locVal": "Morelia, México",
-      "fact.spec": "Especialidad",
-      "fact.specVal": "Full-stack web",
+      "fact.spec": "Título profesional",
+      "fact.specVal": "Ingeniero en Sistemas",
       "fact.langs": "Idiomas",
-      "fact.langsVal": "Español · Inglés B2",
+      "fact.langsVal": "Español · Inglés Intermedio 3",
       "fact.mode": "Modalidad",
       "fact.modeVal": "Remoto o presencial",
 
@@ -90,18 +90,22 @@
       "exp3.text":
         "Desarrollo de una plataforma en Laravel y MySQL para digitalizar formatos veterinarios que se llevaban en Excel sin historial asociado, permitiendo llenarlos, vincularlos a formularios y consultar su historial.",
 
-      "edu1.period": "Actualidad · En curso",
-      "edu1.title": "Tecnologías de la Información y Comunicaciones",
-      "edu1.place": "Universidad Técnica de Morelia (UTM) · Morelia, México",
+      "edu1.period": "Título obtenido",
+      "edu1.title": "Licenciatura en Ingeniería en Desarrollo y Gestión de Software",
+      "edu1.place": "Universidad Tecnológica de Morelia (UTM) · Morelia, México",
       "edu1.text":
-        "Actualmente curso la carrera de Tecnologías de la Información y Comunicaciones en la Universidad Técnica de Morelia (UTM), combinando la formación académica con proyectos reales de desarrollo web y sistemas empresariales, así como integración de software y hardware en proyectos como UTM ECOSCAN (monitoreo ambiental en tiempo real con React, Arduino y ESP32).",
+        "Titulado como Ingeniero en Sistemas (Licenciatura en Ingeniería en Desarrollo y Gestión de Software) por la Universidad Tecnológica de Morelia (UTM), con formación en desarrollo de software, gestión de proyectos y sistemas empresariales. Apliqué estos conocimientos en plataformas web y soluciones reales para instituciones y empresas, además de proyectos de integración software-hardware como UTM ECOSCAN (monitoreo ambiental con React, Arduino y ESP32).",
 
-      "edu2.period": "Formación continua",
-      "edu2.title": "Desarrollo full-stack y arquitectura de software",
-      "edu2.place": "Aprendizaje autodidacta y proyectos reales en producción",
+      "edu2.period": "En curso · Sábados",
+      "edu2.title": "Curso de Inglés · Nivel Intermedio 3",
+      "edu2.place": "Universidad Tecnológica de Morelia (UTM)",
       "edu2.text":
-        "Formación práctica constante construyendo y desplegando sistemas completos, con enfoque en React, TypeScript, Laravel, bases de datos, APIs REST, seguridad web y pipelines de integración y despliegue continuo (CI/CD).",
+        "Actualmente estudio inglés los sábados en el programa de la UTM, en el nivel Intermedio 3 dentro de la escala de niveles de la universidad (Principiante 1, 2 y 3; Intermedio 1, 2 y 3; y Avanzado 1, 2 y 3).",
 
+      "edu3.period": "Formación continua",
+      "edu3.title": "Desarrollo full-stack y arquitectura de software",
+      "edu3.place": "Aprendizaje autodidacta y proyectos reales en producción",
+      "edu3.text": "Formación práctica constante construyendo y desplegando sistemas completos, con enfoque en React, TypeScript, Laravel, bases de datos, APIs REST, seguridad web y pipelines de integración y despliegue continuo (CI/CD).",
       "sec.skills.title": "Conocimientos",
       "sec.skills.intro":
         "Tecnologías y herramientas con las que construyo, integro y despliego proyectos reales.",
@@ -145,7 +149,7 @@
       "p5.title": "UTM ECOSCAN",
       "p5.year": "2025",
       "p5.desc":
-        "Monitoreo ambiental en tiempo real para espacios universitarios en la Universidad Técnica de Morelia. Conecta sensores con Arduino y módulos ESP32 a un panel web en React para consultar las mediciones.",
+        "Monitoreo ambiental en tiempo real para espacios universitarios en la Universidad Tecnológica de Morelia. Conecta sensores con Arduino y módulos ESP32 a un panel web en React para consultar las mediciones.",
 
       "p6.title": "VetFormat IMPA",
       "p6.year": "2025",
@@ -164,9 +168,9 @@
     },
 
     en: {
-      "meta.title": "Johan Lopez · Full-Stack Web Developer",
+      "meta.title": "Johan Lopez · Systems Engineer",
       "meta.description":
-        "Johan Lopez · Full-stack web developer in Morelia, Mexico. Current student at Universidad Técnica de Morelia (UTM). Projects with React, TypeScript, Laravel and CI/CD.",
+        "Johan Lopez, Systems Engineer and full-stack web developer in Morelia, Mexico. Degree in Software Development and Management Engineering (Technological University of Morelia, UTM). Projects with React, TypeScript and Laravel.",
 
       "a11y.skip": "Skip to content",
       "a11y.nav": "Main navigation",
@@ -186,7 +190,7 @@
       "nav.contacto": "Contact",
 
       "hero.status": "Available for new opportunities",
-      "hero.role": "Full-Stack Web Developer",
+      "hero.role": "Systems Engineer · Full-Stack Web Developer",
       "hero.text":
         "Building reliable software for the modern world. I develop scalable web applications with React, TypeScript and Laravel, integrating APIs, headless WordPress and CI/CD pipelines that deliver every release with quality.",
       "hero.svc1": "Web Development",
@@ -204,21 +208,21 @@
 
       "about.p1a": "I'm ",
       "about.name": "Johan Lopez",
-      "about.p1b": ", a web developer based in ",
+      "about.p1b": ", a Systems Engineer and web developer based in ",
       "about.locBold": "Morelia, Mexico",
-      "about.p1c": " and a current student at the ",
+      "about.p1c": ", a graduate of the ",
       "about.utmBold": "Technological University of Morelia (UTM)",
       "about.p1d":
-        ". I enjoy solving real-world problems with maintainable, scalable software, combining my current university studies with building enterprise platforms using React, TypeScript, Laravel, MySQL and WordPress as a headless CMS.",
+        ". I enjoy solving real-world problems with maintainable, scalable software, applying my background in Software Development and Management Engineering to enterprise platforms using React, TypeScript, Laravel, MySQL and WordPress as a headless CMS.",
       "about.p2":
         "I work in an organized, delivery-oriented way: Git version control, quality checks through continuous integration, testing and security, and thoughtful UI design that turns technical work into clear experiences for users.",
 
       "fact.loc": "Location",
       "fact.locVal": "Morelia, Mexico",
-      "fact.spec": "Focus",
-      "fact.specVal": "Full-Stack Web",
+      "fact.spec": "Degree",
+      "fact.specVal": "Systems Engineer",
       "fact.langs": "Languages",
-      "fact.langsVal": "Spanish · English B2",
+      "fact.langsVal": "Spanish · English (Intermediate 3)",
       "fact.mode": "Work Mode",
       "fact.modeVal": "Remote or on-site",
 
@@ -243,18 +247,22 @@
       "exp3.text":
         "Built a Laravel and MySQL platform to digitize veterinary forms previously managed in disconnected Excel files, enabling digital form entry linked to records and accessible history.",
 
-      "edu1.period": "Present · In Progress",
-      "edu1.title": "Information and Communication Technologies",
+      "edu1.period": "Degree Earned",
+      "edu1.title": "Bachelor's Degree in Software Development and Management Engineering",
       "edu1.place": "Technological University of Morelia (UTM) · Morelia, Mexico",
       "edu1.text":
-        "I am currently pursuing a degree in Information and Communication Technologies at the Technological University of Morelia (UTM), combining academic training with real-world web development and enterprise systems projects, as well as software and hardware integration in projects such as UTM ECOSCAN (real-time environmental monitoring with React, Arduino and ESP32).",
+        "Graduated as a Systems Engineer (Licenciatura in Software Development and Management Engineering) from the Technological University of Morelia (UTM), with training in software development, project management and enterprise systems. Applied this background to real web platforms and business solutions for companies and institutions, as well as software-hardware integration projects such as UTM ECOSCAN (real-time environmental monitoring with React, Arduino and ESP32).",
 
-      "edu2.period": "Continuous Learning",
-      "edu2.title": "Full-Stack Development & Software Architecture",
-      "edu2.place": "Self-directed learning and production projects",
+      "edu2.period": "In Progress · Saturdays",
+      "edu2.title": "English Course · Intermediate Level 3",
+      "edu2.place": "Technological University of Morelia (UTM)",
       "edu2.text":
-        "Ongoing hands-on training by building and deploying complete systems, focused on React, TypeScript, Laravel, databases, REST APIs, web security and continuous integration and delivery (CI/CD) pipelines.",
+        "Currently studying English on Saturdays in UTM's language program at Intermediate Level 3 within the university's level scale (Beginner 1, 2 and 3; Intermediate 1, 2 and 3; and Advanced 1, 2 and 3).",
 
+      "edu3.period": "Continuous Learning",
+      "edu3.title": "Full-Stack Development & Software Architecture",
+      "edu3.place": "Self-directed learning and production projects",
+      "edu3.text": "Ongoing hands-on training by building and deploying complete systems, focused on React, TypeScript, Laravel, databases, REST APIs, web security and continuous integration and delivery (CI/CD) pipelines.",
       "sec.skills.title": "Skills",
       "sec.skills.intro":
         "Technologies and tools I use to build, integrate and deploy real-world projects.",
