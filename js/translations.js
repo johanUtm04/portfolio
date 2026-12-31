@@ -159,6 +159,8 @@
       "contact.title": "Hablemos de tu próximo proyecto",
       "contact.intro":
         "Estoy abierto a oportunidades laborales y proyectos donde pueda aportar en desarrollo web, arquitectura de software y despliegues confiables. Si buscas a alguien comprometido con la calidad y la mejora continua, conversemos.",
+      "ch.phone": "Teléfono",
+      "ch.linkedin": "LinkedIn",
       "ch.email": "Correo electrónico",
       "ch.loc": "Ubicación",
       "ch.locVal": "Morelia, México",
@@ -316,6 +318,8 @@
       "contact.title": "Let's talk about your next project",
       "contact.intro":
         "I am open to career opportunities and projects where I can contribute in web development, software architecture and reliable deployments. If you are looking for someone committed to quality and continuous improvement, let's connect.",
+      "ch.phone": "Phone",
+      "ch.linkedin": "LinkedIn",
       "ch.email": "Email",
       "ch.loc": "Location",
       "ch.locVal": "Morelia, Mexico",

@@ -78,12 +78,9 @@ Qué protegen automáticamente:
 
 ## Privacidad y producción (`config/contact-policy.json`)
 
-Por defecto el portafolio está en modo seguro: correo `correo@ejemplo.com`, sin teléfono ni LinkedIn, y `config/contact-policy.json` con `"allowRealPersonalContact": false`.
+**Estado actual (autorizado por Johan):** el portafolio publica **sus datos reales de contacto** con `config/contact-policy.json` en `"allowRealPersonalContact": true`. Los 5 canales en `#contacto` (con logo en círculo azul como GitHub) son: **Teléfono** (`+52 443 581 7229`), **Correo electrónico** (`johanlopezrey1@gmail.com`), **LinkedIn** (`https://www.linkedin.com/in/johan-jael-lopez-reyes-developerbackend`), **GitHub** (`github.com/johanUtm04`) y **Ubicación** (`Morelia, México`). Verificador, tests y CI respetan automáticamente la bandera.
 
-Cuando Johan autorice publicar su correo real (producción):
-1. Reemplaza `correo@ejemplo.com` (texto y `href="mailto:..."`) en `#contacto` de `index.html`.
-2. Cambia en `config/contact-policy.json` `"allowRealPersonalContact"` a `true` (verificador, tests y CI lo leen automáticamente).
-3. Ejecuta `cmd /c "npm run verify && npm test"` y súbelo en rama → PR a `main` con CI verde → merge solo con autorización de Johan (detalles en `AGENTS.md` → Sección 5.5).
+Para volver a modo privado (solo si Johan lo pide): sigue `AGENTS.md` → Sección 5.5 (revertir valores a placeholders, quitar claves `ch.phone`/`ch.linkedin` en ambos idiomas y poner `"allowRealPersonalContact": false`).
 
 > **Nota sobre `referencia-local/`:** carpeta exclusivamente local (excluida en `.git/info/exclude` y bloqueada por verificador y CI) que guarda el banner original de referencia. Nunca la subas a Git ni la enlaces en el HTML.
 
@@ -102,7 +99,7 @@ Lee **`AGENTS.md`** empezando por la sección **`⚡ BLOQUE DE ARRANQUE — LEER
 - **En curso (solo inglés):** **Inglés nivel Intermedio 3** los **sábados** en la UTM (escala UTM: Principiante 1–3, Intermedio 1–3, Avanzado 1–3).
 - **Idiomas mostrados:** `Español · Inglés Intermedio 3`.
 - **CV en PDF:** **descartado por el autor** (no agregar; bloqueado por test).
-- **Contactos públicos por ahora:** correo de prueba `correo@ejemplo.com`, GitHub real y ubicación; sin teléfono ni LinkedIn.
+- **Contactos públicos (autorizados por Johan):** Teléfono `+52 443 581 7229`, correo `johanlopezrey1@gmail.com`, LinkedIn (`linkedin.com/in/johan-jael-lopez-reyes-developerbackend`), GitHub (`github.com/johanUtm04`) y Ubicación (`Morelia, México`), cada uno con su icono en círculo azul.
 - **En vivo (GitHub Pages):** publicado desde la rama `feat/portfolio-redesign` en **https://johanutm04.github.io/portfolio/** (con `.nojekyll`; cada push a esa rama actualiza el sitio en 1–2 min). `main` sigue en su commit original hasta que Johan autorice PR y merge.
 
 Datos opcionales que Johan podría aportar más adelante si desea: mostrar equivalencia B2 junto a Intermedio 3, fecha de titulación en vez de "Título obtenido", modalidad laboral de proyectos (empleo formal/prácticas/freelance), o su URL exacta de LinkedIn.

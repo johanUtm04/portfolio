@@ -18,14 +18,14 @@
 
 **0. Alinea alcance y límites antes de tocar nada**
 - Confirma con Johan qué quiere y hasta qué puerta llegar:
-  - **Puerta A (por defecto en peticiones visuales locales):** editar + verificar en local + commit + push de rama → reportar.
+  - **Puerta A (por defecto en peticiones locales):** editar + verificar en local + commit + push de rama → reportar. **OJO:** hoy GitHub Pages publica en vivo automáticamente desde `feat/portfolio-redesign` — hacer push a esa rama **actualiza el sitio público en ~1–2 min** (exige tests en verde y verificación previa).
   - **Puerta B:** abrir PR hacia `main` (con CI en verde).
-  - **Puerta C (publicación):** merge a `main` y/o activar GitHub Pages — **requiere permiso explícito y separado de Johan**.
-  - **Puerta D (contactos reales):** poner correo/teléfono personales reales — **requiere orden explícita de producción** (Sección 5.5).
+  - **Puerta C (publicación desde `main`):** merge a `main` y/o mover GitHub Pages a `main` — **requiere permiso explícito y separado de Johan**.
+  - **Puerta D (contactos reales):** ya autorizados y publicados por orden explícita de Johan (Sección 5.5). Volver a ocultarlos o cambiarlos requiere nueva orden de Johan.
 - Si Johan ya confirmó un paso concreto en esta conversación, ejecútalo tal cual sin volver a preguntar lo mismo y detente en el punto acordado.
 - **Decisiones firmes que NO debes re-preguntar** salvo que Johan las cambie:
   - **CV en PDF: DESCARTADO** (prohibido enlazar `cv.pdf`; hay test que bloquea CI).
-  - **Contactos personales ocultos por ahora:** `correo@ejemplo.com`, sin teléfono ni LinkedIn inventado (`config/contact-policy.json` en `false`).
+  - **Contactos personales REALES publicados con permiso de Johan:** Teléfono `+52 443 581 7229`, correo `johanlopezrey1@gmail.com`, LinkedIn `https://www.linkedin.com/in/johan-jael-lopez-reyes-developerbackend`, GitHub y Ubicación (`config/contact-policy.json` en `true`).
   - **`referencia-local/` jamás se commitea ni se enlaza en HTML/CSS.**
 
 **1. Revisa Git y crea/cámbiate a la rama adecuada (nunca trabajes directo en `main` sin permiso)**
@@ -45,7 +45,7 @@ cmd /c "npm run verify && npm test"
 ```
 - En PowerShell de Laragon usa **siempre `cmd /c "npm ..."`** para esquivar la política de ejecución sobre `npm.ps1`.
 - **No hace falta `npm install` ni `node_modules`:** `package.json` solo tiene scripts; todo corre con módulos nativos de Node 22.
-- Deben pasar los **30 tests** y el verificador en `modo privado (placeholders seguros)`. Si ya fallan antes de tus cambios, avisa a Johan en vez de mezclar errores ajenos con los tuyos.
+- Deben pasar los **30 tests** y el verificador en `contactos personales autorizados (producción)` (o en `modo privado` si Johan pidió ocultarlos). Si ya fallan antes de tus cambios, avisa a Johan en vez de mezclar errores ajenos con los tuyos.
 
 **3. Edita con las plantillas canónicas y respeta la identidad visual**
 - Usa las plantillas de la **Sección 5** (ya traen `data-i18n`).
@@ -125,7 +125,7 @@ Portafolio personal de una página (`one-page`) de **Johan Lopez** (Morelia, Mé
 | `js/main.js` | IIFE clásico: (1) año automático `#year`, (2) menú móvil accesible que lee rótulos de `data-label-open`/`data-label-closed` (fallback `Cerrar`/`Menú`), cierra con Escape y devuelve foco, (3) scroll-spy con `IntersectionObserver` (`.is-active`, `aria-current="location"`). |
 | `assets/favicon.svg` | Favicon vectorial del logo monitor con nodos azul (`#286cb0`). |
 | `assets/jl-watermark.svg` | Monograma vectorial **JL** (`viewBox="0 0 116 64"`, relleno `#286cb0`) usado como imagen CSS por las 4 marcas de agua. La opacidad se controla en CSS, no en el SVG. |
-| `config/contact-policy.json` | **Política única de privacidad** (`{"allowRealPersonalContact": false}`). La leen verificador CLI, tests y GitHub Actions CI. Debe ser booleano (`false` = modo seguro). |
+| `config/contact-policy.json` | **Política única de privacidad** (actualmente `{"allowRealPersonalContact": true}` autorizado por Johan). La leen verificador CLI, tests y GitHub Actions CI. Debe ser booleano (`false` = modo seguro sin datos personales). |
 | `scripts/verify-html.mjs` | Verificador CLI y exportaciones `verifyProjectFiles(...)` y `readContactPolicy(rootDir)` (si el archivo de política falta o es inválido, devuelve `false` — falla cerrado en privacidad). |
 | `scripts/lib/checks.mjs` | Reglas puras de validación HTML/CSS (sin `fs`, fáciles de testear). |
 | `scripts/lib/contrast.mjs` | Luminancia y ratio de contraste WCAG + `parseRootBlocks` (índice 0 = claro, 1 = oscuro, 2 = impresión). |
@@ -149,24 +149,22 @@ Portafolio personal de una página (`one-page`) de **Johan Lopez** (Morelia, Mé
 
 ---
 
-## 3. Privacidad y datos personales (REGLA CRÍTICA)
+## 3. Privacidad, contactos personales y carpeta privada (REGLA CRÍTICA)
 
-1. **Modo seguro actual (por defecto):**
-   - Correo: **`correo@ejemplo.com`** (único correo de ejemplo permitido por el verificador).
-   - Teléfono personal: **no se publica**.
-   - LinkedIn: **solo si Johan pasa su URL exacta** (no inventes `linkedin.com/in/...`).
-   - GitHub: sí, real (`https://github.com/johanUtm04`). Ubicación: `Morelia, México`.
-2. **Protecciones en código (verificadas por tests):**
-   - `scripts/lib/checks.mjs` bloquea el Gmail personal real y el teléfono personal real de Johan cuando la política es `false`, y **siempre bloquea correos/teléfonos reales de terceros (Corporación Azul)** en cualquier modo.
-   - Política centralizada: **`config/contact-policy.json`** → `{"allowRealPersonalContact": false}`. CLI (`npm run verify`), tests (`npm test`) y CI leen este archivo; override ad-hoc local solo con `--allow-real-contact` o `ALLOW_REAL_CONTACT=true`. Falta/corrupción del JSON = bloqueado (`false`).
-3. **`referencia-local/` — tres candados (nunca romper):**
-   - Candado 1: entrada `/referencia-local/` en `.git/info/exclude` (archivo local de Git — no crear ni modificar `.gitignore` rastreado para esto). Nunca uses `git add -f`.
-   - Candado 2: el verificador rechaza cualquier mención a `referencia-local/` en `index.html` y `css/styles.css`.
-   - Candado 3: step en GitHub Actions CI que falla si `git ls-files` lista algo dentro de `referencia-local/`.
-   - Nunca muevas el banner a `assets/` ni lo subas como imagen del sitio (contiene datos personales impresos).
-4. **Sin secretos:** jamás escribas tokens, contraseñas ni correos/teléfonos personales reales en `AGENTS.md`, `README.md`, commits o PRs.
+1. **Estado actual AUTORIZADO por Johan para su portafolio público (`allowRealPersonalContact: true`):**
+   Johan dio orden explícita de publicar **sus propios datos reales** en su portafolio:
+   - **Teléfono:** `+52 443 581 7229` (`href="tel:+524435817229"`, clave de rótulo `ch.phone` = `Teléfono` / `Phone`).
+   - **Correo electrónico:** `johanlopezrey1@gmail.com` (`href="mailto:johanlopezrey1@gmail.com"`, rótulo `ch.email`).
+   - **LinkedIn (con logo oficial `in` en círculo azul):** `https://www.linkedin.com/in/johan-jael-lopez-reyes-developerbackend` (rótulo `ch.linkedin` = `LinkedIn` en ES y EN; `target="_blank" rel="noopener noreferrer"`).
+   - **GitHub:** `https://github.com/johanUtm04` (con logo octocat) y **Ubicación:** `Morelia, México` — forman los **5 canales** de `#contacto` con iconos en círculos azules.
+2. **Mecanismo de política (`config/contact-policy.json`):**
+   - Valor actual: `{"allowRealPersonalContact": true}`. Lo leen verificador CLI (`npm run verify`), tests (`npm test`) y GitHub Actions CI (falla cerrado en `false` si el archivo falta o es inválido).
+   - Si se vuelve a poner en `false`, el verificador **bloqueará** en HTML el Gmail y teléfono personales reales de Johan — por eso al revertir política a `false` hay que revertir también los canales en `index.html` a placeholders (y quitar `ch.phone`/`ch.linkedin` de HTML y de AMBOS mapas en `js/translations.js` para mantener cobertura i18n).
+   - **Datos de terceros (empleadores / Corporación Azul)** están bloqueados SIEMPRE en tests, sin importar el modo.
+3. **`referencia-local/` — sigue PRIVADA (tres candados, nunca romper):**
+   - Excluida en `.git/info/exclude`, prohibida en HTML/CSS por el verificador y bloqueada por step en GitHub Actions (`git ls-files`). Aunque Johan ya autorizó su correo/teléfono en texto, **nunca subas el banner PNG** ni lo enlaces en `assets/`.
+4. **Sin secretos:** jamás escribas tokens ni contraseñas en código, docs, commits o PRs. Los contactos públicos autorizados por Johan (arriba) sí están documentados y protegidos por tests.
 
----
 
 ## 4. Identidad visual oficial (extraída del banner de LinkedIn)
 
@@ -293,16 +291,15 @@ Notas:
 3. Corre `cmd /c "npm test"`. Si un cambio baja contraste por debajo de **4.5:1**, `designTokens.test.mjs` te dice exactamente qué variables (`fg`/`bg`) fallaron. Corrige el hex — nunca borres el test.
 4. Si Johan pide un cambio de marca completo que ya no use los azules del banner, actualiza también `designTokens.test.mjs` (test de paleta de marca) y la Sección 4 aquí.
 
-### 5.5 Cambiar contacto o pasar a producción con correo real (política unificada)
+### 5.5 Cambiar o revertir los contactos reales autorizados (política unificada)
 
-- **Modo actual seguro:** `config/contact-policy.json` → `{"allowRealPersonalContact": false}`. Verificador CLI (`npm run verify`), tests (`npm test`) y GitHub Actions CI leen **todos** ese archivo.
-- **Activar correo real de Johan (SOLO con orden explícita de Johan para producción):**
-  1. En `index.html` cambia `href="mailto:correo@ejemplo.com"` y el texto `correo@ejemplo.com` (ese `<span class="channel-value">` NO tiene `data-i18n`, así que sirve igual en ES y EN).
-  2. En `config/contact-policy.json` cambia `"allowRealPersonalContact"` a `true`. **No edites código de tests**: `tests/htmlIntegrity.test.mjs` ya lee `readContactPolicy(rootDir)`.
-  3. Corre `cmd /c "npm run verify && npm test"` (deben pasar los 30 tests y el verificador en `modo ... (contactos personales autorizados...)`). Los tests de privacidad con fixtures siguen comprobando que la protección funciona en `false` y que terceros nunca se permiten.
-  4. Súbelo en rama `chore/contacto-produccion` → PR → CI verde → merge solo con permiso de Johan.
-- **Revertir a privado:** vuelve a poner `correo@ejemplo.com` y `"allowRealPersonalContact": false`.
-- **Agregar LinkedIn (solo con URL exacta dada por Johan):** nuevo `<li>` con `.channel` y `.channel-icon` (`<span aria-hidden="true">` con SVG) + `<span class="channel-text"><span class="channel-label" data-i18n="ch.linkedin">LinkedIn</span><span class="channel-value">linkedin.com/in/USUARIO</span></span>`; añade `"ch.linkedin": "LinkedIn"` en `es` y `en` (mismo texto en ambos, así no rompe consistencia). Todo enlace externo con `target="_blank" rel="noopener noreferrer"`.
+- **Estado actual:** los 5 canales en `#contacto` (`<ul class="channel-list">`) ya tienen los **datos reales autorizados por Johan**: Teléfono, Correo, LinkedIn (con logo), GitHub y Ubicación, todos con su icono en círculo azul (`.channel-icon`). `config/contact-policy.json` está en `true`. Los valores de contacto (número, correo, URLs) van **sin `data-i18n`**; los rótulos usan `ch.phone`, `ch.email`, `ch.linkedin`, `ch.loc` (ya en `es` y `en`).
+- **Revertir a modo privado (solo si Johan lo pide):**
+  1. Reemplaza en `index.html` correo real por `correo@ejemplo.com` (`mailto:correo@ejemplo.com`), quita los `<li>` de Teléfono y LinkedIn (dejando Correo, GitHub y Ubicación).
+  2. Quita las claves `ch.phone` y `ch.linkedin` de **ambos** mapas (`es` y `en`) en `js/translations.js` (para que el test de cobertura i18n no detecte claves huérfanas).
+  3. Pon `"allowRealPersonalContact": false` en `config/contact-policy.json` y corre `cmd /c "npm run verify && npm test"`.
+- **Tests que protegen el estado actual:** `tests/consistency.test.mjs` verifica que están presentes el correo real, teléfono (`tel:+524435817229`) y URL exacta de LinkedIn, y que NO vuelva a aparecer `correo@ejemplo.com` mientras la política sea `true`.
+
 
 ### 5.6 Foto de perfil (opcional) — CV DESCARTADO
 
@@ -392,7 +389,7 @@ GitHub Pages está **ACTIVO** con fuente en la rama **`feat/portfolio-redesign`*
 
 ### Reglas mientras Pages apunte a `feat/portfolio-redesign`
 1. **Cada push a `feat/portfolio-redesign` publica en vivo automáticamente en 1–2 min.** Por eso: nunca pushees a esa rama sin haber corrido `cmd /c "npm run verify && npm test"` en verde y verificado visualmente en Chrome.
-2. La configuración de privacidad actual se mantiene (correo `correo@ejemplo.com`, `config/contact-policy.json` en `false`) salvo que Johan ordene cambiarla.
+2. La configuración de contacto actual se mantiene (datos reales autorizados de Johan: teléfono, correo y LinkedIn, con `config/contact-policy.json` en `true`) salvo que Johan ordene cambiarla.
 3. Para vigilar builds de Pages desde GitHub API:
    - `gh('/pages')` → estado de configuración (`source.branch`, `html_url`, `status`).
    - `gh('/pages/builds/latest')` → `status` (`building`/`queued` → `built`; si `errored` revisa `error.message`).
@@ -448,7 +445,7 @@ Alternativas: **Netlify / Vercel** (sin comando de build, carpeta de publicació
 - Identidad del banner LinkedIn (`#286cb0`, `#4c88f0`, `#04142c`), fuente normal del sistema, **tarjetas sin líneas** con degradados azules y **marca de agua `JL`** en sus 4 puntos.
 - **Switch bilingüe `ES | EN`** en header.
 - **CV en PDF: DESCARTADO** (bloqueado por test).
-- **Contactos personales ocultos** (`correo@ejemplo.com`, sin teléfono ni LinkedIn), `config/contact-policy.json` en `false`.
+- **Contactos personales REALES publicados con permiso de Johan** (`config/contact-policy.json` en `true`): Teléfono `+52 443 581 7229` (`tel:+524435817229`), correo `johanlopezrey1@gmail.com`, LinkedIn `https://www.linkedin.com/in/johan-jael-lopez-reyes-developerbackend` (con logo `in`), GitHub `https://github.com/johanUtm04` y Ubicación `Morelia, México` (5 canales en círculos azules).
 - **`referencia-local/` privada** fuera de Git (banner original con datos reales).
 
 **Únicos pendientes opcionales que dependen de Johan (solo actuar si él los pide):**
