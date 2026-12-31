@@ -15,7 +15,7 @@ export function verifyProjectFiles({
   allowRealContact = false,
 } = {}) {
   const htmlResult = checkHtmlIntegrity(html, { allowRealContact, fileExists })
-  const cssResult = checkCssIntegrity(css)
+  const cssResult = checkCssIntegrity(css, { fileExists })
   const errors = [...htmlResult.errors, ...cssResult.errors]
   return { ok: errors.length === 0, errors }
 }

@@ -7,6 +7,7 @@ import {
   checkHtmlIntegrity,
   checkCssIntegrity,
   stripHtmlComments,
+  resolveCssAssetPath,
 } from '../scripts/lib/checks.mjs'
 import { verifyProjectFiles } from '../scripts/verify-html.mjs'
 
@@ -107,7 +108,29 @@ test('checks img alt attribute and SVG accessibility metadata', () => {
 
 test('checkCssIntegrity catches unbalanced braces and missing required variables', () => {
   const css = readRealProject().css
-  assert.equal(checkCssIntegrity(css).ok, true)
-  assert.equal(checkCssIntegrity(css + '{').ok, false)
-  assert.equal(checkCssIntegrity('body { color: red; }').ok, false)
+  assert.equal(checkCssIntegrity(css, { fileExists: () => true }).ok, true)
+  assert.equal(checkCssIntegrity(css + '{', { fileExists: () => true }).ok, false)
+  assert.equal(checkCssIntegrity('body { color: red; }', { fileExists: () => true }).ok, false)
+})
+
+test('checkCssIntegrity validates local url(...) assets referenced in CSS', () => {
+  assert.equal(resolveCssAssetPath("'../assets/jl-watermark.svg'"), 'assets/jl-watermark.svg')
+  assert.equal(resolveCssAssetPath('https://cdn.example.org/bg.png'), null)
+
+  const { css, fileExists } = readRealProject()
+  // Real CSS references ../assets/jl-watermark.svg which must exist on disk
+  assert.equal(checkCssIntegrity(css, { fileExists }).ok, true)
+
+  const brokenCss = css + "\n.fake { background-image: url('../assets/missing-watermark.svg'); }\n"
+  const result = checkCssIntegrity(brokenCss, { fileExists })
+  assert.equal(result.ok, false)
+  assert.ok(result.errors.some(e => e.includes('missing-watermark.svg')))
+})
+
+test('JL watermark SVG asset exists and is valid vector markup', () => {
+  const svgPath = path.join(rootDir, 'assets', 'jl-watermark.svg')
+  assert.equal(fs.existsSync(svgPath), true)
+  const svg = fs.readFileSync(svgPath, 'utf8')
+  assert.match(svg, /viewBox="0 0 116 64"/)
+  assert.match(svg, /<path /)
 })

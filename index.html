@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Johan Lopez · Desarrollador web full-stack en Morelia. Proyectos con React, TypeScript, Laravel, WordPress headless y CI/CD.">
+  <meta name="description" content="Johan Lopez · Desarrollador web full-stack en Morelia. Estudiante en la Universidad Técnica de Morelia (UTM). Proyectos con React, TypeScript, Laravel y CI/CD.">
   <meta name="theme-color" content="#286cb0">
   <title>Johan Lopez · Desarrollador web full-stack</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -11,7 +11,7 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="skip-link" href="#contenido" data-i18n="a11y.skip">Saltar al contenido</a>
 
   <!-- ===================== CABECERA / NAVEGACIÓN ===================== -->
   <header class="site-header">
@@ -34,19 +34,28 @@
         </span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-label">Menú</span>
-      </button>
+      <div class="nav-group">
+        <nav id="site-nav" class="site-nav" aria-label="Navegación principal" data-i18n-aria="a11y.nav">
+          <ul class="nav-links">
+            <li><a class="nav-link is-active" aria-current="location" href="#inicio" data-i18n="nav.inicio">Inicio</a></li>
+            <li><a class="nav-link" href="#trayectoria" data-i18n="nav.trayectoria">Trayectoria</a></li>
+            <li><a class="nav-link" href="#conocimientos" data-i18n="nav.conocimientos">Conocimientos</a></li>
+            <li><a class="nav-link" href="#proyectos" data-i18n="nav.proyectos">Proyectos</a></li>
+            <li><a class="nav-link" href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
+          </ul>
+        </nav>
 
-      <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
-        <ul class="nav-links">
-          <li><a class="nav-link is-active" aria-current="location" href="#inicio">Inicio</a></li>
-          <li><a class="nav-link" href="#trayectoria">Trayectoria</a></li>
-          <li><a class="nav-link" href="#conocimientos">Conocimientos</a></li>
-          <li><a class="nav-link" href="#proyectos">Proyectos</a></li>
-          <li><a class="nav-link" href="#contacto">Contacto</a></li>
-        </ul>
-      </nav>
+        <div class="header-tools">
+          <div class="lang-switch" role="group" aria-label="Idioma del sitio" data-i18n-aria="a11y.langGroup">
+            <button type="button" class="lang-option is-active" data-lang="es" lang="es" aria-pressed="true" aria-label="Ver sitio en Español" data-i18n-aria="a11y.esOption">ES</button>
+            <button type="button" class="lang-option" data-lang="en" lang="en" aria-pressed="false" aria-label="Ver sitio en Inglés" data-i18n-aria="a11y.enOption">EN</button>
+          </div>
+
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-label-open="Cerrar" data-label-closed="Menú">
+            <span class="nav-toggle-label">Menú</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -54,46 +63,47 @@
 
     <!-- ===================== INICIO / PRESENTACIÓN ===================== -->
     <section id="inicio" class="hero">
-      <!-- Motivos geométricos de diagonales y círculo de la identidad de marca -->
+      <!-- Motivos geométricos y marca de agua JL de la identidad visual -->
       <div class="hero-geo" aria-hidden="true">
         <span class="geo-circle-left"></span>
         <span class="geo-bar-left geo-bar-blue"></span>
         <span class="geo-bar-left geo-bar-bright"></span>
         <span class="geo-bar-right geo-bar-steel"></span>
         <span class="geo-bar-right geo-bar-bright-right"></span>
+        <span class="jl-watermark--hero"></span>
       </div>
 
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="hero-status">
             <span class="status-dot" aria-hidden="true"></span>
-            Disponible para nuevas oportunidades
+            <span data-i18n="hero.status">Disponible para nuevas oportunidades</span>
           </p>
 
           <h1 class="hero-title">Johan Lopez</h1>
-          <p class="hero-role">Desarrollador web full-stack</p>
+          <p class="hero-role" data-i18n="hero.role">Desarrollador web full-stack</p>
 
-          <p class="hero-text">
+          <p class="hero-text" data-i18n="hero.text">
             Construyo software confiable para proyectos modernos. Desarrollo aplicaciones
             web escalables con React, TypeScript y Laravel, integrando APIs, WordPress
             headless y procesos de CI/CD que llevan cada entrega con calidad.
           </p>
 
-          <ul class="hero-services" aria-label="Áreas de especialidad">
-            <li>Desarrollo web</li>
-            <li>Diseño UI/UX</li>
-            <li>APIs y CMS headless</li>
-            <li>Soluciones cloud</li>
+          <ul class="hero-services" aria-label="Áreas de especialidad" data-i18n-aria="a11y.services">
+            <li data-i18n="hero.svc1">Desarrollo web</li>
+            <li data-i18n="hero.svc2">Diseño UI/UX</li>
+            <li data-i18n="hero.svc3">APIs y CMS headless</li>
+            <li data-i18n="hero.svc4">Soluciones cloud</li>
           </ul>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
-            <a class="btn btn-secondary" href="#contacto">Contáctame</a>
+            <a class="btn btn-primary" href="#proyectos" data-i18n="hero.ctaProjects">Ver proyectos</a>
+            <a class="btn btn-secondary" href="#contacto" data-i18n="hero.ctaContact">Contáctame</a>
           </div>
         </div>
 
         <!-- Tarjeta de marca: logo, flujo de trabajo y ubicación -->
-        <div class="hero-card" aria-label="Identidad y metodología de trabajo">
+        <div class="hero-card" aria-label="Identidad y metodología de trabajo" data-i18n-aria="a11y.heroCard">
           <div class="hero-card-lockup">
             <svg class="lockup-icon" viewBox="0 0 64 54" width="64" height="54" fill="none" aria-hidden="true">
               <rect x="5" y="4" width="54" height="36" rx="4" stroke="currentColor" stroke-width="2.6"/>
@@ -109,7 +119,7 @@
             <span class="lockup-rule" aria-hidden="true"></span>
           </div>
 
-          <ol class="process-flow" aria-label="Flujo de trabajo: planificar, diseñar, desarrollar y lanzar">
+          <ol class="process-flow" aria-label="Flujo de trabajo: planificar, diseñar, desarrollar y lanzar" data-i18n-aria="a11y.process">
             <li class="process-step">
               <span class="process-box" aria-hidden="true">
                 <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -156,10 +166,10 @@
           <div class="hero-card-meta">
             <span class="meta-chip">
               <span class="meta-dot" aria-hidden="true"></span>
-              Morelia, México
+              <span data-i18n="hero.loc">Morelia, México</span>
             </span>
             <span class="meta-sep" aria-hidden="true">·</span>
-            <span class="meta-chip">Web · APIs · Cloud</span>
+            <span class="meta-chip" data-i18n="hero.metaTags">Web · APIs · Cloud</span>
           </div>
         </div>
       </div>
@@ -168,20 +178,18 @@
     <!-- ===================== TRAYECTORIA ===================== -->
     <section id="trayectoria" class="section">
       <div class="container">
-        <h2 class="section-title">Trayectoria</h2>
-        <p class="section-intro">
+        <h2 class="section-title" data-i18n="sec.trayectoria.title">Trayectoria</h2>
+        <p class="section-intro" data-i18n="sec.trayectoria.intro">
           Desarrollo soluciones completas de principio a fin: desde interfaces claras hasta la lógica de negocio,
           las bases de datos y el despliegue automatizado.
         </p>
 
+        <!-- Párrafos divididos en spans para traducir solo con textContent (sin innerHTML) -->
         <div class="about">
           <p>
-            Soy <strong>Johan Lopez</strong>, desarrollador web en <strong>Morelia, México</strong>. Me apasiona resolver
-            problemas reales con software mantenible y escalable. Mi camino me ha llevado a construir plataformas
-            empresariales con React, TypeScript, Laravel y bases de datos MySQL, además de arquitecturas headless
-            con WordPress como CMS.
+            <span data-i18n="about.p1a">Soy </span><strong data-i18n="about.name">Johan Lopez</strong><span data-i18n="about.p1b">, desarrollador web en </span><strong data-i18n="about.locBold">Morelia, México</strong><span data-i18n="about.p1c"> y estudiante en la </span><strong data-i18n="about.utmBold">Universidad Técnica de Morelia (UTM)</strong><span data-i18n="about.p1d">. Me apasiona resolver problemas reales con software mantenible y escalable. Combino mi formación universitaria actual con el desarrollo de plataformas empresariales usando React, TypeScript, Laravel, MySQL y WordPress como CMS headless.</span>
           </p>
-          <p>
+          <p data-i18n="about.p2">
             Trabajo con un enfoque ordenado y orientado a entregas: control de versiones con Git, revisión de calidad
             mediante integración continua, pruebas y seguridad, y diseño cuidado para que lo técnico se traduzca en
             experiencias claras para quien las usa.
@@ -190,35 +198,33 @@
 
         <dl class="facts">
           <div class="fact">
-            <dt>Ubicación</dt>
-            <dd>Morelia, México</dd>
+            <dt data-i18n="fact.loc">Ubicación</dt>
+            <dd data-i18n="fact.locVal">Morelia, México</dd>
           </div>
           <div class="fact">
-            <dt>Especialidad</dt>
-            <dd>Full-stack web</dd>
+            <dt data-i18n="fact.spec">Especialidad</dt>
+            <dd data-i18n="fact.specVal">Full-stack web</dd>
           </div>
           <div class="fact">
-            <dt>Idiomas</dt>
-            <dd>Español</dd>
+            <dt data-i18n="fact.langs">Idiomas</dt>
+            <dd data-i18n="fact.langsVal">Español · Inglés B2</dd>
           </div>
           <div class="fact">
-            <dt>Modalidad</dt>
-            <dd>Remoto o presencial</dd>
+            <dt data-i18n="fact.mode">Modalidad</dt>
+            <dd data-i18n="fact.modeVal">Remoto o presencial</dd>
           </div>
         </dl>
 
-        <!-- ---------- EXPERIENCIA ---------- -->
-        <!-- Para añadir una experiencia copia la plantilla de AGENTS.md (Sección 5.2) dentro de <ol class="timeline">. -->
-        <h3 class="block-title">Experiencia y proyectos profesionales</h3>
-        <!-- TODO (Johan): confirma si estos proyectos fueron freelance, prácticas o empleo formal y ajusta el encabezado si lo deseas. -->
+        <!-- Para añadir una experiencia copia la plantilla de AGENTS.md (Sección 5.2) y agrega su clave en ambos idiomas en js/translations.js. -->
+        <h3 class="block-title" data-i18n="block.exp">Experiencia y proyectos profesionales</h3>
         <ol class="timeline">
 
           <li class="timeline-item">
-            <span class="timeline-period">sep. 2026 — Actual</span>
+            <span class="timeline-period" data-i18n="exp1.period">sep. 2026 — Actual</span>
             <div class="timeline-body">
-              <h4>Desarrollador full-stack · Plataforma Corporación Azul</h4>
-              <p class="timeline-place">Arquitectura desacoplada y comercio B2B</p>
-              <p>
+              <h4 data-i18n="exp1.title">Desarrollador full-stack · Plataforma Corporación Azul</h4>
+              <p class="timeline-place" data-i18n="exp1.place">Arquitectura desacoplada y comercio B2B</p>
+              <p data-i18n="exp1.text">
                 Desarrollo de una plataforma corporativa con frontend en React 19, TypeScript y Vite, API REST en Laravel 13
                 y WordPress headless administrado con plugins propios. Implementé catálogo de productos y marcas conectado
                 al CMS, filtros y validación con Zod, proxy seguro de medios y pipelines de CI/CD en GitHub Actions con
@@ -228,11 +234,11 @@
           </li>
 
           <li class="timeline-item">
-            <span class="timeline-period">nov. 2025 — ago. 2026</span>
+            <span class="timeline-period" data-i18n="exp2.period">nov. 2025 — ago. 2026</span>
             <div class="timeline-body">
-              <h4>Desarrollador web · Sistemas de gestión para PIHCSA</h4>
-              <p class="timeline-place">Gestión empresarial en sector salud</p>
-              <p>
+              <h4 data-i18n="exp2.title">Desarrollador web · Sistemas de gestión para PIHCSA</h4>
+              <p class="timeline-place" data-i18n="exp2.place">Gestión empresarial en sector salud</p>
+              <p data-i18n="exp2.text">
                 Construcción de un sistema multiempresa en Laravel para administrar el ciclo de vida de activos tecnológicos,
                 flotilla vehicular, flujos de mantenimiento y depreciación fiscal. También desarrollé formularios web
                 digitales para clientes y proveedores, sustituyendo procesos manuales por registros centralizados.
@@ -241,11 +247,11 @@
           </li>
 
           <li class="timeline-item">
-            <span class="timeline-period">ago. 2025 — oct. 2025</span>
+            <span class="timeline-period" data-i18n="exp3.period">ago. 2025 — oct. 2025</span>
             <div class="timeline-body">
-              <h4>Desarrollador web · VetFormat para IMPA</h4>
-              <p class="timeline-place">Instituto Moreliano de Protección Animal</p>
-              <p>
+              <h4 data-i18n="exp3.title">Desarrollador web · VetFormat para IMPA</h4>
+              <p class="timeline-place" data-i18n="exp3.place">Instituto Moreliano de Protección Animal</p>
+              <p data-i18n="exp3.text">
                 Desarrollo de una plataforma en Laravel y MySQL para digitalizar formatos veterinarios que se llevaban en
                 Excel sin historial asociado, permitiendo llenarlos, vincularlos a formularios y consultar su historial.
               </p>
@@ -255,18 +261,29 @@
         </ol>
 
         <!-- ---------- FORMACIÓN ---------- -->
-        <h3 class="block-title block-title--spaced">Formación</h3>
-        <!-- EDITAR (Johan): reemplaza este bloque por tu carrera, institución y años exactos cuando quieras. -->
+        <!-- Opcional: agrega nombre exacto de carrera y año de ingreso en js/translations.js (claves edu1.* en es y en). -->
+        <h3 class="block-title block-title--spaced" data-i18n="block.edu">Formación</h3>
         <ol class="timeline">
           <li class="timeline-item">
-            <span class="timeline-period">Formación continua</span>
+            <span class="timeline-period" data-i18n="edu1.period">Actualidad · En curso</span>
             <div class="timeline-body">
-              <h4>Ingeniería de software y desarrollo full-stack</h4>
-              <p class="timeline-place">Proyectos académicos, IoT y aprendizaje autodidacta</p>
-              <p>
-                Formación práctica construyendo sistemas completos en producción, complementada con proyectos de hardware
-                y software como UTM ECOSCAN (monitoreo ambiental para la Universidad Técnica de Morelia con React, Arduino
-                y módulos ESP32), además de estudio continuo en arquitectura web, seguridad y DevOps.
+              <h4 data-i18n="edu1.title">Estudiante · Universidad Técnica de Morelia (UTM)</h4>
+              <p class="timeline-place" data-i18n="edu1.place">Formación universitaria actual · Morelia, Michoacán</p>
+              <p data-i18n="edu1.text">
+                Actualmente curso estudios en la Universidad Técnica de Morelia, combinando la formación académica con
+                proyectos aplicados de software y hardware como UTM ECOSCAN (plataforma de monitoreo ambiental en tiempo
+                real con React, Arduino y módulos ESP32 desarrollada para la propia universidad).
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-period" data-i18n="edu2.period">Formación continua</span>
+            <div class="timeline-body">
+              <h4 data-i18n="edu2.title">Desarrollo full-stack y arquitectura de software</h4>
+              <p class="timeline-place" data-i18n="edu2.place">Aprendizaje autodidacta y proyectos reales en producción</p>
+              <p data-i18n="edu2.text">
+                Formación práctica constante construyendo y desplegando sistemas completos, con enfoque en React, TypeScript,
+                Laravel, bases de datos, APIs REST, seguridad web y pipelines de integración y despliegue continuo (CI/CD).
               </p>
             </div>
           </li>
@@ -277,12 +294,11 @@
     <!-- ===================== CONOCIMIENTOS ===================== -->
     <section id="conocimientos" class="section section--alt">
       <div class="container">
-        <h2 class="section-title">Conocimientos</h2>
-        <p class="section-intro">
+        <h2 class="section-title" data-i18n="sec.skills.title">Conocimientos</h2>
+        <p class="section-intro" data-i18n="sec.skills.intro">
           Tecnologías y herramientas con las que construyo, integro y despliego proyectos reales.
         </p>
 
-        <!-- Plantillas para nuevas etiquetas o grupos en AGENTS.md (Sección 5.3). -->
         <div class="skills-grid">
 
           <article class="skill-group">
@@ -290,7 +306,7 @@
               <span class="skill-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg>
               </span>
-              Frontend
+              <span data-i18n="sk1.title">Frontend</span>
             </h3>
             <ul class="tag-list">
               <li><span class="tag">HTML5</span></li>
@@ -299,8 +315,8 @@
               <li><span class="tag">TypeScript</span></li>
               <li><span class="tag">React</span></li>
               <li><span class="tag">Vite</span></li>
-              <li><span class="tag">Diseño responsivo</span></li>
-              <li><span class="tag">Accesibilidad</span></li>
+              <li><span class="tag" data-i18n="tag.responsive">Diseño responsivo</span></li>
+              <li><span class="tag" data-i18n="tag.a11y">Accesibilidad</span></li>
             </ul>
           </article>
 
@@ -309,7 +325,7 @@
               <span class="skill-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
               </span>
-              Backend y CMS
+              <span data-i18n="sk2.title">Backend y CMS</span>
             </h3>
             <ul class="tag-list">
               <li><span class="tag">PHP</span></li>
@@ -317,7 +333,7 @@
               <li><span class="tag">APIs REST</span></li>
               <li><span class="tag">MySQL</span></li>
               <li><span class="tag">WordPress headless</span></li>
-              <li><span class="tag">Plugins a medida</span></li>
+              <li><span class="tag" data-i18n="tag.customPlugins">Plugins a medida</span></li>
               <li><span class="tag">Composer</span></li>
             </ul>
           </article>
@@ -327,14 +343,14 @@
               <span class="skill-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/><path d="M14.5 4l-5 16"/></svg>
               </span>
-              DevOps y calidad
+              <span data-i18n="sk3.title">DevOps y calidad</span>
             </h3>
             <ul class="tag-list">
               <li><span class="tag">Git y GitHub</span></li>
               <li><span class="tag">GitHub Actions (CI/CD)</span></li>
               <li><span class="tag">Cloudflare Pages</span></li>
               <li><span class="tag">Vercel</span></li>
-              <li><span class="tag">Pruebas automatizadas</span></li>
+              <li><span class="tag" data-i18n="tag.autoTests">Pruebas automatizadas</span></li>
               <li><span class="tag">Plesk / cPanel</span></li>
             </ul>
           </article>
@@ -344,7 +360,7 @@
               <span class="skill-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
               </span>
-              Diseño, IoT y validación
+              <span data-i18n="sk4.title">Diseño, IoT y validación</span>
             </h3>
             <ul class="tag-list">
               <li><span class="tag">Figma (UI/UX)</span></li>
@@ -363,14 +379,13 @@
     <!-- ===================== PROYECTOS ===================== -->
     <section id="proyectos" class="section">
       <div class="container">
-        <h2 class="section-title">Proyectos</h2>
-        <p class="section-intro">
+        <h2 class="section-title" data-i18n="sec.projects.title">Proyectos</h2>
+        <p class="section-intro" data-i18n="sec.projects.intro">
           Sistemas y plataformas desarrollados para clientes, instituciones y proyectos propios.
           Cada tarjeta enlaza al código real y, cuando está disponible, a su demo en vivo.
         </p>
 
-        <!-- Para añadir un proyecto nuevo copia la plantilla canónica en AGENTS.md (Sección 5.1) y pégala dentro de .projects-grid.
-             Recuerda verificar que cada URL externa responda HTTP 200 y dejar solo Código si no hay demo activa. -->
+        <!-- Para añadir un proyecto: plantilla en AGENTS.md (Sección 5.1) + claves pN.* y link.* en js/translations.js (es y en). -->
         <div class="projects-grid">
 
           <article class="project-card project-card--featured">
@@ -378,10 +393,10 @@
               <span class="project-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h4M7 13h7"/></svg>
               </span>
-              <span class="project-year">2026 — Actual</span>
+              <span class="project-year" data-i18n="p1.year">2026 — Actual</span>
             </div>
-            <h3 class="project-title">Corporación Azul Platform</h3>
-            <p class="project-desc">
+            <h3 class="project-title" data-i18n="p1.title">Corporación Azul Platform</h3>
+            <p class="project-desc" data-i18n="p1.desc">
               Plataforma corporativa desacoplada con catálogo de productos y marcas administrado desde WordPress como CMS.
               Integra frontend en React, API en Laravel con proxy de imágenes y pipeline CI/CD completo hacia staging.
             </p>
@@ -394,10 +409,10 @@
             </ul>
             <div class="project-links">
               <a class="project-link project-link--code" href="https://github.com/johanUtm04/corporacion-azul-platform" target="_blank" rel="noopener noreferrer">
-                Código <span class="arrow" aria-hidden="true">↗</span>
+                <span data-i18n="link.code">Código</span> <span class="arrow" aria-hidden="true">↗</span>
               </a>
               <a class="project-link project-link--demo" href="https://corporacion-azul-platform.pages.dev/" target="_blank" rel="noopener noreferrer">
-                Ver demo <span class="arrow" aria-hidden="true">↗</span>
+                <span data-i18n="link.demo">Ver demo</span> <span class="arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
@@ -407,10 +422,10 @@
               <span class="project-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
               </span>
-              <span class="project-year">2025 — 2026</span>
+              <span class="project-year" data-i18n="p2.year">2025 — 2026</span>
             </div>
-            <h3 class="project-title">Gestión de Activos PIHCSA</h3>
-            <p class="project-desc">
+            <h3 class="project-title" data-i18n="p2.title">Gestión de Activos PIHCSA</h3>
+            <p class="project-desc" data-i18n="p2.desc">
               Sistema administrativo multiempresa en Laravel para equipos de cómputo, activos físicos y vehículos.
               Centraliza asignaciones, flotas, mantenimientos, depreciación fiscal y formularios de clientes y proveedores.
             </p>
@@ -422,7 +437,7 @@
             </ul>
             <div class="project-links">
               <a class="project-link project-link--code" href="https://github.com/johanUtm04/gestion_activos_pihcsa" target="_blank" rel="noopener noreferrer">
-                Código <span class="arrow" aria-hidden="true">↗</span>
+                <span data-i18n="link.code">Código</span> <span class="arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
@@ -432,10 +447,10 @@
               <span class="project-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4c5-3 8 3 14 0v10c-6 3-9-3-14 0"/></svg>
               </span>
-              <span class="project-year">2026</span>
+              <span class="project-year" data-i18n="p3.year">2026</span>
             </div>
-            <h3 class="project-title">Guadalajara Race</h3>
-            <p class="project-desc">
+            <h3 class="project-title" data-i18n="p3.title">Guadalajara Race</h3>
+            <p class="project-desc" data-i18n="p3.desc">
               Aplicación web para evento deportivo construida con React y TypeScript. Forma parte de una línea de
               soluciones para carreras que también incluye una landing en Laravel para Carrera Toluca con cabeceras de seguridad.
             </p>
@@ -447,10 +462,10 @@
             </ul>
             <div class="project-links">
               <a class="project-link project-link--code" href="https://github.com/johanUtm04/guadalajara-race" target="_blank" rel="noopener noreferrer">
-                Código <span class="arrow" aria-hidden="true">↗</span>
+                <span data-i18n="link.code">Código</span> <span class="arrow" aria-hidden="true">↗</span>
               </a>
               <a class="project-link project-link--demo" href="https://guadalajara-race-three.vercel.app/" target="_blank" rel="noopener noreferrer">
-                Ver demo <span class="arrow" aria-hidden="true">↗</span>
+                <span data-i18n="link.demo">Ver demo</span> <span class="arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
@@ -460,10 +475,10 @@
               <span class="project-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
               </span>
-              <span class="project-year">2026</span>
+              <span class="project-year" data-i18n="p4.year">2026</span>
             </div>
-            <h3 class="project-title">SmartMatch Analytics</h3>
-            <p class="project-desc">
+            <h3 class="project-title" data-i18n="p4.title">SmartMatch Analytics</h3>
+            <p class="project-desc" data-i18n="p4.desc">
               Dashboard de inteligencia de mercado que monitorea la presencia de marcas, dinámica de precios y
               desempeño en puntos de venta para apoyar la toma de decisiones comerciales.
             </p>
@@ -471,11 +486,11 @@
               <li><span class="tag">PHP</span></li>
               <li><span class="tag">Laravel</span></li>
               <li><span class="tag">TypeScript</span></li>
-              <li><span class="tag">Analítica</span></li>
+              <li><span class="tag" data-i18n="tag.analytics">Analítica</span></li>
             </ul>
             <div class="project-links">
               <a class="project-link project-link--code" href="https://github.com/johanUtm04/SmartMatch-Analytics-Corporacion-Azul" target="_blank" rel="noopener noreferrer">
-                Código <span class="arrow" aria-hidden="true">↗</span>
+                <span data-i18n="link.code">Código</span> <span class="arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
@@ -485,10 +500,10 @@
               <span class="project-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 5-14 12 0 2 .5 3.5 1.5 4.5C15 20 20 13 20 4z"/><path d="M4 20l6-6"/></svg>
               </span>
-              <span class="project-year">2025</span>
+              <span class="project-year" data-i18n="p5.year">2025</span>
             </div>
-            <h3 class="project-title">UTM ECOSCAN</h3>
-            <p class="project-desc">
+            <h3 class="project-title" data-i18n="p5.title">UTM ECOSCAN</h3>
+            <p class="project-desc" data-i18n="p5.desc">
               Monitoreo ambiental en tiempo real para espacios universitarios en la Universidad Técnica de Morelia.
               Conecta sensores con Arduino y módulos ESP32 a un panel web en React para consultar las mediciones.
             </p>
@@ -501,7 +516,7 @@
             </ul>
             <div class="project-links">
               <a class="project-link project-link--code" href="https://github.com/johanUtm04/UTMECOSCAN" target="_blank" rel="noopener noreferrer">
-                Código <span class="arrow" aria-hidden="true">↗</span>
+                <span data-i18n="link.code">Código</span> <span class="arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
@@ -511,10 +526,10 @@
               <span class="project-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/></svg>
               </span>
-              <span class="project-year">2025</span>
+              <span class="project-year" data-i18n="p6.year">2025</span>
             </div>
-            <h3 class="project-title">VetFormat IMPA</h3>
-            <p class="project-desc">
+            <h3 class="project-title" data-i18n="p6.title">VetFormat IMPA</h3>
+            <p class="project-desc" data-i18n="p6.desc">
               Plataforma web para el Instituto Moreliano de Protección Animal que reemplaza formatos en Excel sin
               historial por formularios veterinarios digitales asociados a su historial clínico.
             </p>
@@ -526,7 +541,7 @@
             </ul>
             <div class="project-links">
               <a class="project-link project-link--code" href="https://github.com/johanUtm04/VetFormat-IMPA" target="_blank" rel="noopener noreferrer">
-                Código <span class="arrow" aria-hidden="true">↗</span>
+                <span data-i18n="link.code">Código</span> <span class="arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
@@ -536,7 +551,7 @@
     </section>
 
     <!-- ===================== CONTACTO ===================== -->
-    <!-- TODO: Al aprobar producción, reemplaza el correo de prueba por tu correo real (y agrega LinkedIn si deseas). -->
+    <!-- Contacto seguro: en producción autorizada actualiza valores en index.html Y en js/translations.js (es/en). -->
     <section id="contacto" class="section section--alt">
       <div class="container">
         <div class="contact-panel">
@@ -545,12 +560,13 @@
           </div>
 
           <div class="contact-copy">
-            <h2 class="section-title">Hablemos de tu próximo proyecto</h2>
-            <p class="section-intro contact-intro">
+            <h2 class="section-title" data-i18n="contact.title">Hablemos de tu próximo proyecto</h2>
+            <p class="section-intro contact-intro" data-i18n="contact.intro">
               Estoy abierto a oportunidades laborales y proyectos donde pueda aportar en desarrollo web,
               arquitectura de software y despliegues confiables. Si buscas a alguien comprometido con la
               calidad y la mejora continua, conversemos.
             </p>
+            <div class="contact-watermark" aria-hidden="true"></div>
           </div>
 
           <ul class="channel-list">
@@ -560,7 +576,7 @@
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                 </span>
                 <span class="channel-text">
-                  <span class="channel-label">Correo electrónico</span>
+                  <span class="channel-label" data-i18n="ch.email">Correo electrónico</span>
                   <span class="channel-value">correo@ejemplo.com</span>
                 </span>
               </a>
@@ -582,8 +598,8 @@
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
                 </span>
                 <span class="channel-text">
-                  <span class="channel-label">Ubicación</span>
-                  <span class="channel-value">Morelia, México</span>
+                  <span class="channel-label" data-i18n="ch.loc">Ubicación</span>
+                  <span class="channel-value" data-i18n="ch.locVal">Morelia, México</span>
                 </span>
               </div>
             </li>
@@ -597,11 +613,19 @@
   <!-- ===================== PIE DE PÁGINA ===================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> <strong>Johan Lopez Software</strong> · Morelia, México</p>
-      <a class="back-top" href="#inicio">Volver arriba ↑</a>
+      <p class="footer-brandline">
+        <span class="footer-mark" aria-hidden="true"></span>
+        <span>© <span id="year">2026</span> <strong>Johan Lopez Software</strong> · <span data-i18n="footer.loc">Morelia, México</span></span>
+      </p>
+      <a class="back-top" href="#inicio">
+        <span data-i18n="footer.top">Volver arriba</span> <span aria-hidden="true">↑</span>
+      </a>
     </div>
   </footer>
 
+  <!-- Scripts clásicos con defer (funcionan en file:// y bajo CSP script-src 'self') -->
+  <script src="js/translations.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/i18n.js" defer></script>
 </body>
 </html>

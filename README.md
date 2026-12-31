@@ -22,17 +22,21 @@ johanPortfolio/
 ├── css/
 │   └── styles.css                 ← Estilos y paleta (variables :root al inicio y modo oscuro)
 ├── js/
-│   └── main.js                    ← Menú móvil, año automático y sección activa (scroll-spy)
+│   ├── translations.js            ← Diccionario bilingüe ES / EN (textos planos)
+│   ├── i18n.js                    ← Selector ES | EN (solo textContent, memoria localStorage)
+│   └── main.js                    ← Menú móvil (sincronizado con idioma), año automático y scroll-spy
 ├── assets/
-│   └── favicon.svg                ← Icono de pestaña (monitor con nodos azul)
+│   ├── favicon.svg                ← Icono de pestaña (monitor con nodos azul)
+│   └── jl-watermark.svg           ← Monograma JL para marcas de agua decorativas
 ├── scripts/
 │   ├── verify-html.mjs            ← Verificador de integridad HTML/CSS (CLI sin dependencias)
 │   └── lib/
 │       ├── checks.mjs             ← Reglas puras de validación
 │       └── contrast.mjs           ← Cálculo de contraste WCAG AA
 ├── tests/
-│   ├── htmlIntegrity.test.mjs     ← Tests de enlaces, privacidad y estructura
-│   └── designTokens.test.mjs      ← Tests de contraste WCAG y paleta de marca
+│   ├── htmlIntegrity.test.mjs     ← Tests de enlaces, privacidad, scripts inline y url() CSS
+│   ├── designTokens.test.mjs      ← Tests de contraste WCAG y paleta de marca
+│   └── i18n.test.mjs              ← Tests de paridad ES/EN, cobertura de claves y anti-XSS
 ├── .github/workflows/
 │   └── portfolio-ci.yml           ← CI bloqueante en GitHub Actions (Portfolio CI)
 ├── package.json                   ← Solo scripts (0 dependencias: no hace falta npm install)
@@ -42,7 +46,7 @@ johanPortfolio/
 
 ## Verificación y pruebas automáticas (sin instalar nada)
 
-Con Node 22 (ya instalado en el equipo) puedes correr todo **sin `npm install`**:
+Actualmente hay **26 tests** automáticos. Con Node 22 (ya instalado en el equipo) puedes correr todo **sin `npm install`:**
 
 ```powershell
 cmd /c "npm run verify"
@@ -58,11 +62,12 @@ node --test
 
 Qué se protege automáticamente:
 - Cero placeholders de plantilla (`[...]`, `tu-usuario`, etc.).
-- Enlaces externos seguros (`https://` y `rel="noopener noreferrer"` en pestaña nueva), sin enlaces vacíos (`#`), con IDs únicos y anclas internas válidas.
-- Existencia de todos los archivos locales (`css`, `js`, `img`, `pdf`...) para que ningún enlace quede roto.
-- SVGs accesibles y `<img>` con `alt`.
-- **Contraste mínimo WCAG AA (4.5:1)** en tema claro y oscuro, verificado sobre los hex de `styles.css`.
-- **Privacidad:** bloquea publicar por accidente correos o teléfonos personales reales hasta que se autorice producción (y bloquea datos de contacto de terceros siempre).
+- Enlaces externos seguros (`https://` y `rel="noopener noreferrer"`), anclas válidas e IDs únicos, sin `href="#"` vacíos.
+- Existencia de todos los archivos locales (`src`/`href` HTML y `url(...)` de CSS — incluida la marca de agua `JL`).
+- SVGs accesibles e imágenes con `alt`; cero scripts inline (`<script>` sin `src`, compatible con CSP estricta).
+- **Contraste WCAG AA (≥ 4.5:1)** en tema claro y oscuro calculado desde los hex de `styles.css`.
+- **Bilingüe ES/EN consistente:** paridad total de claves entre `es` y `en` en `js/translations.js`, cobertura exacta con `index.html` sin claves huérfanas, valores sin HTML y traducciones solo con `textContent` (prohibido `innerHTML`).
+- **Privacidad:** bloquea publicar por accidente correos o teléfonos personales reales hasta producción autorizada (y datos de terceros siempre).
 
 También corre en GitHub Actions (`.github/workflows/portfolio-ci.yml`) en ramas `feat/**`, `fix/**`, `chore/**` y PRs hacia `main`.
 
@@ -71,11 +76,13 @@ También corre en GitHub Actions (`.github/workflows/portfolio-ci.yml`) en ramas
 La guía completa con **bloques HTML listos para copiar y pegar** está en **`AGENTS.md` (Sección 5)** — pensada tanto para personas como para agentes de IA (OpenCode carga `AGENTS.md` automáticamente al abrir esta carpeta).
 
 Resumen rápido:
-1. **Proyectos:** copia el bloque `<article class="project-card">` de `AGENTS.md` → 5.1 dentro de `.projects-grid`. Usa enlaces reales verificados (solo incluye botón de demo si la URL responde HTTP 200; si no tiene demo, borra ese enlace).
-2. **Experiencia / Formación:** copia `<li class="timeline-item">` de `AGENTS.md` → 5.2 dentro de `<ol class="timeline">`.
-3. **Conocimientos:** agrega `<li><span class="tag">...</span></li>` en `.tag-list` (solo tecnologías reales que domines).
-4. **Colores:** cambia variables en `:root` (tema claro) y en `:root` dentro de `prefers-color-scheme: dark` en `css/styles.css`. Corre `npm test` para confirmar que el contraste sigue siendo ≥ 4.5:1.
-5. **Contacto:** está en `#contacto` (`.channel-list`).
+1. **Idiomas ES / EN:** switch fino `ES | EN` en el header que recuerda tu elección (`localStorage`), cambia textos, `aria-label`, `<title>` y meta description sin mover el scroll. Para agregar o cambiar textos visibles, edita **ambos mapas (`es` y `en`) en `js/translations.js`** y referencia la clave con `data-i18n` en `index.html` (los tests verifican paridad y cobertura). Nunca uses etiquetas HTML en traducciones (se aplican con `textContent`).
+2. **Proyectos:** copia el bloque `<article class="project-card">` (ya con `data-i18n`) de `AGENTS.md` → 5.1 dentro de `.projects-grid` y agrega sus claves `pN.*` en `es` y `en`. Usa enlaces verificados HTTP 200 (si no hay demo activa, borra `Ver demo`).
+3. **Experiencia / Formación:** copia `<li class="timeline-item">` con `data-i18n` de `AGENTS.md` → 5.2 y agrega sus 4 claves en ambos idiomas.
+4. **Conocimientos:** nombres propios (`React`, `MySQL`...) van directos en `<span class="tag">`; palabras traducibles llevan `data-i18n="tag.clave"` en `es` y `en`.
+5. **Tarjetas y marcas de agua JL:** las tarjetas usan degradados suaves azules del banner sin filetes ni líneas divisorias (variables `--card-grad-from/to`, `--card-shadow`). El monograma `JL` (`assets/jl-watermark.svg`) aparece solo en 4 puntos discretos documentados en `AGENTS.md` → Sección 4 (ajusta su `opacity` ahí, nunca sobre textos).
+6. **Colores:** cambia variables en `:root` (tema claro) y en `:root` dentro de `prefers-color-scheme: dark` en `css/styles.css`. Corre `npm test` para confirmar contraste ≥ 4.5:1.
+7. **Contacto:** valores idénticos en ambos idiomas (correo `correo@ejemplo.com`, GitHub) van directos en `index.html` sin `data-i18n`; rótulos usan `ch.email`, `ch.loc`.
 
 ## Privacidad antes de publicar en producción
 
@@ -94,7 +101,14 @@ Al ser estático, se puede publicar en:
 - **GitHub Pages:** una vez mergeado a `main` y con datos reales autorizados, activar en `Settings → Pages → Deploy from a branch` (`main` / `/ (root)`). Quedará en `https://johanutm04.github.io/portfolio/`. Todas las rutas usan rutas relativas para funcionar bajo subcarpetas. Se recomienda añadir un archivo `.nojekyll` vacío.
 - **Netlify / Vercel:** arrastra la carpeta o conecta el repositorio (sin comando de build, directorio de salida `.`).
 
-### Datos pendientes que puedes personalizar cuando quieras
-- Carrera / institución / años exactos en **Formación** (hoy hay un texto editable marcado con comentario `EDITAR` en `index.html`).
-- Confirmación de tipo de relación en experiencia (empleo, prácticas o freelance) y nivel de inglés.
-- Correo real, LinkedIn y CV en PDF (`assets/cv.pdf`) para producción.
+### Datos ya confirmados y personalizados
+- **Idiomas:** `Español · Inglés B2` (`Spanish · English B2` en EN).
+- **Estudios actuales:** estudiante en curso en la **Universidad Técnica de Morelia (UTM)** (más bloque de formación continua).
+- **Tarjetas** sin líneas basadas en degradados azules del banner y **marca de agua JL** discreta en 4 puntos concretos.
+- **Bilingüe ES/EN** completo con switch `ES | EN` persistente.
+
+### Datos opcionales pendientes (cuando quieras)
+- Nombre exacto de la carrera y año de ingreso en la UTM (editar claves `edu1.*` en `js/translations.js`, en `es` y `en`).
+- Confirmación de tipo de relación en experiencia (empleo formal, prácticas o freelance).
+- URL real de LinkedIn (si deseas mostrarla) y CV en PDF (`assets/cv.pdf`).
+- Correo y teléfono reales solo cuando se autorice pasar a producción.

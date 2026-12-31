@@ -21,11 +21,19 @@
   if (toggle && nav) {
     var label = toggle.querySelector(".nav-toggle-label");
 
+    function labelFor(open) {
+      // Sincronizado con el idioma activo mediante atributos que gestiona js/i18n.js
+      if (open) {
+        return toggle.getAttribute("data-label-open") || "Cerrar";
+      }
+      return toggle.getAttribute("data-label-closed") || "Menú";
+    }
+
     function setMenu(open) {
       nav.setAttribute("data-open", String(open));
       toggle.setAttribute("aria-expanded", String(open));
       if (label) {
-        label.textContent = open ? "Cerrar" : "Menú";
+        label.textContent = labelFor(open);
       }
     }
 

@@ -4,6 +4,8 @@
    Paleta medida del banner:
    - Azul acero: #286cb0  | Azul vivo: #4c88f0 | Tinta: #04142c
    Tipografía: fuente normal del sistema (sin fuentes externas).
+   Tarjetas: sin líneas duras, basadas en degradados suaves del banner.
+   Marca de agua JL: assets/jl-watermark.svg en puntos concretos.
    ============================================================ */
 
 /* ---------- 1. Variables de diseño ---------- */
@@ -18,19 +20,28 @@
   --accent: #286cb0;
   --accent-strong: #1d538c;
   --accent-bright: #4c88f0;
-  --accent-soft: rgba(40, 108, 176, 0.08);
+  --accent-soft: rgba(40, 108, 176, 0.1);
   --accent-btn: #286cb0;
   --accent-btn-hover: #1d538c;
   --on-accent: #ffffff;
   --icon-box-bg: #ffffff;
 
-  --radius: 12px;
-  --radius-lg: 16px;
-  --shadow-card: 0 2px 6px rgba(4, 20, 44, 0.04);
-  --shadow-hover: 0 18px 36px -18px rgba(40, 108, 176, 0.26);
-  --shadow-hero: 0 24px 50px -24px rgba(40, 108, 176, 0.28);
+  /* Superficies suaves de tarjetas (basadas en los azules claros del banner) */
+  --card-grad-from: #ffffff;
+  --card-grad-to: #eef5ff;
+  --featured-grad-from: #e8f2ff;
+  --featured-grad-to: #f6faff;
+  --channel-bg: #ffffff;
+  --tag-bg: #ffffff;
+  --card-shadow: 0 14px 34px -22px rgba(40, 108, 176, 0.32);
 
-  /* Fuente normal del sistema, como se pidió */
+  --radius: 14px;
+  --radius-lg: 18px;
+  --shadow-card: 0 2px 8px rgba(4, 20, 44, 0.04);
+  --shadow-hover: 0 20px 40px -20px rgba(40, 108, 176, 0.32);
+  --shadow-hero: 0 26px 56px -26px rgba(40, 108, 176, 0.34);
+
+  /* Fuente normal del sistema */
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;
   --container: 1160px;
@@ -50,14 +61,23 @@
     --accent: #69aaf6;
     --accent-strong: #8ec3ff;
     --accent-bright: #4c88f0;
-    --accent-soft: rgba(105, 170, 246, 0.12);
+    --accent-soft: rgba(105, 170, 246, 0.13);
     --accent-btn: #286cb0;
     --accent-btn-hover: #1d538c;
     --on-accent: #ffffff;
-    --icon-box-bg: #152743;
+    --icon-box-bg: #152843;
+
+    --card-grad-from: #142843;
+    --card-grad-to: #0e1d34;
+    --featured-grad-from: #183456;
+    --featured-grad-to: #10233e;
+    --channel-bg: #152842;
+    --tag-bg: #162a47;
+    --card-shadow: 0 16px 36px -22px rgba(0, 0, 0, 0.65);
+
     --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.25);
-    --shadow-hover: 0 18px 36px -18px rgba(0, 0, 0, 0.6);
-    --shadow-hero: 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+    --shadow-hover: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+    --shadow-hero: 0 26px 56px -26px rgba(0, 0, 0, 0.65);
   }
 
   .lockup-icon circle {
@@ -68,6 +88,14 @@
   .geo-bar-left,
   .geo-bar-right {
     opacity: 0.22;
+  }
+
+  .jl-watermark--hero {
+    opacity: 0.12;
+  }
+
+  .hero-card::after {
+    opacity: 0.45;
   }
 }
 
@@ -167,7 +195,6 @@ a:hover {
   margin-bottom: 1rem;
 }
 
-/* Regla azul debajo del título, igual que bajo SOFTWARE en el banner */
 .section-title::after {
   content: "";
   display: block;
@@ -330,6 +357,63 @@ a:hover {
   font-weight: 700;
 }
 
+/* Grupo derecho del header: nav (estático para que el dropdown móvil se posicione desde .site-header) + herramientas */
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Switch fino y elegante de idioma ES | EN */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.lang-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 28px;
+  padding: 0.22rem 0.55rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lang-option:hover {
+  color: var(--accent);
+}
+
+.lang-option.is-active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 2px 6px rgba(40, 108, 176, 0.16);
+}
+
+.lang-option:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
 .nav-toggle {
   display: none;
   align-items: center;
@@ -338,7 +422,7 @@ a:hover {
   color: var(--heading);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 0.85rem;
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
@@ -415,7 +499,6 @@ a:hover {
   overflow: hidden;
 }
 
-/* Círculo azul del extremo izquierdo del banner */
 .geo-circle-left {
   position: absolute;
   left: -150px;
@@ -454,7 +537,6 @@ a:hover {
   height: 300px;
 }
 
-/* Doble cinta diagonal azul del extremo derecho del banner */
 .geo-bar-right {
   right: -24px;
   top: -70px;
@@ -476,7 +558,23 @@ a:hover {
   width: 44px;
 }
 
+/* Marca de agua JL tenue en esquina inferior izquierda del hero */
+.jl-watermark--hero {
+  position: absolute;
+  left: 28px;
+  bottom: -34px;
+  width: 240px;
+  height: 132px;
+  background-image: url("../assets/jl-watermark.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.065;
+  pointer-events: none;
+}
+
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: clamp(2rem, 5vw, 4.5rem);
@@ -526,7 +624,6 @@ a:hover {
   line-height: 1.68;
 }
 
-/* Lista de servicios con puntos azules, como en el banner */
 .hero-services {
   display: flex;
   flex-wrap: wrap;
@@ -557,18 +654,17 @@ a:hover {
   margin-top: 2rem;
 }
 
-/* Tarjeta de marca con logo y flujo Plan -> Design -> Develop -> Launch */
+/* Tarjeta de marca: sin filete duro, fondo suave basado en el banner */
 .hero-card {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(165deg, var(--card-grad-from), var(--card-grad-to));
+  border: none;
   border-radius: var(--radius-lg);
   padding: clamp(1.75rem, 3vw, 2.4rem) clamp(1.5rem, 2.5vw, 2.2rem) 1.6rem;
   box-shadow: var(--shadow-hero);
   overflow: hidden;
 }
 
-/* Pequeño filete diagonal de marca en esquina superior derecha */
 .hero-card::before {
   content: "";
   position: absolute;
@@ -580,7 +676,24 @@ a:hover {
   pointer-events: none;
 }
 
+/* Sello de marca de agua JL discreto en la esquina superior derecha de la tarjeta */
+.hero-card::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 38px;
+  height: 21px;
+  background-image: url("../assets/jl-watermark.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
 .hero-card-lockup {
+  position: relative;
+  z-index: 1;
   text-align: center;
 }
 
@@ -615,6 +728,8 @@ a:hover {
 }
 
 .process-flow {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -632,7 +747,6 @@ a:hover {
   min-width: 0;
 }
 
-/* Línea punteada que une las cajas como en el banner */
 .process-step:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -666,14 +780,15 @@ a:hover {
 }
 
 .hero-card-meta {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  margin-top: 1.6rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--border);
+  margin-top: 1.5rem;
+  padding-top: 0.25rem;
   color: var(--muted);
   font-size: 0.86rem;
   font-weight: 600;
@@ -712,17 +827,17 @@ a:hover {
 .facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.1rem;
   margin-top: 2rem;
 }
 
+/* Datos rápidos sin bordes ni barra superior: fondo azul suave del banner */
 .fact {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 1rem 1.15rem;
-  box-shadow: var(--shadow-card);
+  background: linear-gradient(145deg, var(--card-grad-from), var(--card-grad-to));
+  border: none;
+  border-radius: 12px;
+  padding: 1.05rem 1.2rem;
+  box-shadow: var(--card-shadow);
 }
 
 .fact dt {
@@ -737,7 +852,8 @@ a:hover {
 .fact dd {
   color: var(--heading);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.98rem;
+  line-height: 1.35;
 }
 
 /* ---------- 8. Línea de tiempo ---------- */
@@ -806,11 +922,11 @@ a:hover {
 }
 
 .skill-group {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(165deg, var(--card-grad-from), var(--card-grad-to));
+  border: none;
   border-radius: var(--radius);
   padding: 1.5rem;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--card-shadow);
 }
 
 .skill-group h3 {
@@ -823,7 +939,7 @@ a:hover {
   margin-bottom: 1.1rem;
 }
 
-/* Caja de icono delineada en azul, como las del banner */
+/* Icono sobre fondo suave azul, sin cuadro delineado */
 .skill-icon {
   display: inline-flex;
   align-items: center;
@@ -831,10 +947,10 @@ a:hover {
   flex-shrink: 0;
   width: 38px;
   height: 38px;
-  background: var(--icon-box-bg);
+  background: var(--accent-soft);
   color: var(--accent);
-  border: 1.8px solid var(--accent);
-  border-radius: 9px;
+  border: none;
+  border-radius: 10px;
 }
 
 .tag-list {
@@ -849,13 +965,14 @@ a:hover {
   font-weight: 600;
   line-height: 1.4;
   color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  padding: 0.28rem 0.7rem;
-  border-radius: 7px;
+  background: var(--tag-bg);
+  border: none;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px -4px rgba(40, 108, 176, 0.2);
 }
 
-/* ---------- 10. Proyectos ---------- */
+/* ---------- 10. Proyectos (tarjetas sin líneas divisorias ni top-bar) ---------- */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -867,42 +984,22 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(165deg, var(--card-grad-from), var(--card-grad-to));
+  border: none;
   border-radius: var(--radius);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-card);
+  padding: 1.55rem;
+  box-shadow: var(--card-shadow);
   overflow: hidden;
-  transition: transform 0.18s ease, border-color 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.project-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.2s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .project-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(40, 108, 176, 0.45);
   box-shadow: var(--shadow-hover);
 }
 
-.project-card:hover::before,
-.project-card--featured::before {
-  transform: scaleX(1);
-}
-
 .project-card--featured {
-  border-color: rgba(40, 108, 176, 0.4);
+  background: linear-gradient(155deg, var(--featured-grad-from), var(--featured-grad-to));
 }
 
 .project-head-row {
@@ -916,12 +1013,12 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid rgba(40, 108, 176, 0.2);
+  border: none;
 }
 
 .project-year {
@@ -951,21 +1048,21 @@ a:hover {
 
 .project-tags .tag {
   font-size: 0.75rem;
-  padding: 0.2rem 0.55rem;
-  background: var(--bg);
+  padding: 0.22rem 0.58rem;
+  background: var(--tag-bg);
   color: var(--accent);
-  border-color: rgba(40, 108, 176, 0.2);
+  border: none;
 }
 
 .project-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
+  justify-content: flex-start;
+  gap: 0.9rem;
+  margin-top: 0.2rem;
+  padding-top: 0.35rem;
+  border-top: none;
 }
 
 .project-link {
@@ -988,8 +1085,8 @@ a:hover {
 }
 
 .project-link--demo {
-  padding: 0.38rem 0.85rem;
-  border-radius: 7px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 8px;
   background: var(--accent-btn);
   color: #ffffff;
   font-size: 0.84rem;
@@ -1016,15 +1113,13 @@ a:hover {
   grid-template-columns: 1.05fr 1fr;
   gap: clamp(1.75rem, 4vw, 3.5rem);
   align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--accent);
+  background: linear-gradient(155deg, var(--card-grad-from), var(--card-grad-to));
+  border: none;
   border-radius: var(--radius-lg);
   padding: clamp(1.75rem, 4vw, 3rem);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--card-shadow);
 }
 
-/* Capa decorativa fuera del flujo CSS Grid para no ocupar celdas */
 .contact-geo {
   position: absolute;
   inset: 0;
@@ -1032,7 +1127,6 @@ a:hover {
   pointer-events: none;
 }
 
-/* Cintas diagonales sutiles en esquina del panel de contacto */
 .contact-geo span {
   position: absolute;
   width: 26px;
@@ -1051,13 +1145,33 @@ a:hover {
   opacity: 0.14;
 }
 
+.contact-copy {
+  position: relative;
+  z-index: 1;
+}
+
 .contact-intro {
   margin-bottom: 0;
 }
 
+/* Marca de agua JL como firma visual bajo el texto de contacto */
+.contact-watermark {
+  width: 126px;
+  height: 70px;
+  margin-top: 1.35rem;
+  background-image: url("../assets/jl-watermark.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: left center;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
 .channel-list {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
 .channel {
@@ -1065,21 +1179,21 @@ a:hover {
   align-items: center;
   gap: 1rem;
   padding: 0.95rem 1.15rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  background: var(--channel-bg);
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px -14px rgba(40, 108, 176, 0.28);
   color: var(--text);
   text-decoration: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 a.channel:hover {
-  border-color: var(--accent);
   background: var(--accent-soft);
   transform: translateX(3px);
+  box-shadow: 0 10px 24px -14px rgba(40, 108, 176, 0.35);
 }
 
-/* Círculos azules con icono blanco, como los contactos del banner */
 .channel-icon {
   display: inline-flex;
   align-items: center;
@@ -1122,16 +1236,33 @@ a.channel:hover {
   font-size: 0.9rem;
 }
 
-.footer-inner strong {
-  color: var(--heading);
-}
-
 .footer-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+.footer-brandline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.footer-mark {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 30px;
+  height: 17px;
+  background-image: url("../assets/jl-watermark.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.9;
+}
+
+.footer-inner strong {
+  color: var(--heading);
 }
 
 .back-top {
@@ -1152,11 +1283,18 @@ a.channel:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Atenuar cintas laterales cuando hay menos margen exterior */
   .geo-bar-left,
   .geo-bar-right,
   .geo-circle-left {
     opacity: 0.12;
+  }
+
+  .jl-watermark--hero {
+    left: auto;
+    right: -10px;
+    width: 190px;
+    height: 105px;
+    opacity: 0.045;
   }
 }
 
@@ -1171,6 +1309,10 @@ a.channel:hover {
 
   .contact-panel {
     grid-template-columns: 1fr;
+  }
+
+  .contact-watermark {
+    margin-top: 1rem;
   }
 
   .facts {
@@ -1190,12 +1332,15 @@ a.channel:hover {
     right: 0;
     display: none;
     background: var(--surface);
-    border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-hover);
   }
 
   .site-nav[data-open="true"] {
     display: block;
+  }
+
+  .nav-group {
+    gap: 0;
   }
 
   .nav-links {
@@ -1270,14 +1415,47 @@ a.channel:hover {
     gap: 0.45rem;
   }
 
-  .hero-services li::before {
+  .hero-services li::before,
+  .hero-services li + li::before {
     content: "•";
     color: var(--accent);
     font-weight: 800;
   }
+}
 
-  .hero-services li + li::before {
-    content: "•";
+@media (max-width: 480px) {
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .brand-mark svg {
+    width: 30px;
+    height: 25px;
+  }
+
+  .brand-name {
+    font-size: 0.76rem;
+    letter-spacing: 0.07em;
+  }
+
+  .brand-sub {
+    font-size: 0.58rem;
+  }
+
+  .header-tools {
+    gap: 0.45rem;
+  }
+
+  .lang-option {
+    min-width: 29px;
+    min-height: 26px;
+    padding: 0.18rem 0.4rem;
+    font-size: 0.74rem;
+  }
+
+  .nav-toggle {
+    padding: 0.44rem 0.62rem;
+    font-size: 0.84rem;
   }
 }
 
@@ -1331,6 +1509,13 @@ a.channel:hover {
     --muted: #333333;
     --border: #cccccc;
     --accent: #1d538c;
+    --card-grad-from: #ffffff;
+    --card-grad-to: #ffffff;
+    --featured-grad-from: #ffffff;
+    --featured-grad-to: #ffffff;
+    --channel-bg: #ffffff;
+    --tag-bg: #ffffff;
+    --card-shadow: none;
   }
 
   .site-header,
@@ -1352,20 +1537,17 @@ a.channel:hover {
     grid-template-columns: 1fr;
   }
 
-  .hero-card {
-    box-shadow: none;
-  }
-
-  .section {
-    padding-block: 1.25rem;
-  }
-
+  .hero-card,
   .project-card,
   .skill-group,
   .contact-panel,
   .fact {
     box-shadow: none;
     break-inside: avoid;
+  }
+
+  .section {
+    padding-block: 1.25rem;
   }
 
   .project-card:hover {

@@ -269,8 +269,12 @@ Hoy **GitHub Pages NO está activo** (`https://johanutm04.github.io/portfolio/` 
   6. `VetFormat IMPA` → repo `VetFormat-IMPA`
 - Experiencia redactada a partir de proyectos reales con fechas de repos GitHub (`sep. 2026`, `nov. 2025`, `ago. 2025`).
 
-**Pendientes que solo Johan debe confirmar (marcados con `TODO` / `EDITAR` en comentarios de `index.html`):**
-- Carrera exacta, institución y años de **Formación** (hoy hay texto honesto de formación continua sin inventar título universitario).
-- Confirmar si las experiencias de proyectos fueron empleo formal, prácticas, freelance o proyectos por cuenta propia (hoy agrupadas bajo título neutral "Experiencia y proyectos profesionales").
-- Idiomas y nivel de inglés (hoy solo dice `Español` para no inventar nivel).
-- Correo real, teléfono (si quiere mostrarlo) y URL de LinkedIn → se activan **solo** cuando Johan autorice producción.
+**Ya confirmado por Johan (puesto en `index.html` y sincronizado en `js/translations.js` ES/EN):**
+- Idiomas: **Español · Inglés B2** (`fact.langsVal`).
+- Estudios actuales: **Estudiante en la Universidad Técnica de Morelia (UTM), en curso** (`edu1.*`, mencionado también en Sobre mí).
+
+**Pendientes que solo Johan debe confirmar (no inventar):**
+- Nombre exacto de su carrera en la UTM y año de ingreso (opcional — hoy dice "Estudiante · Universidad Técnica de Morelia (UTM)" sin inventar carrera; editar claves `edu1.*` en `es` y `en`).
+- Confirmar si las experiencias de proyectos fueron empleo formal, prácticas, freelance o proyectos por cuenta propia (hoy título neutral "Experiencia y proyectos profesionales").
+- URL real de LinkedIn (si quiere que la agreguemos) y CV PDF en `assets/cv.pdf`.
+- Correo real y teléfono (si quiere mostrarlo) → se activan **solo** cuando Johan autorice producción (Sección 5.5).

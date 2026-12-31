@@ -105,6 +105,10 @@ export function checkHtmlIntegrity(rawHtml, { allowRealContact = false, fileExis
 
   const srcTags = html.match(/<(?:img|script|link|source)\b[^>]*>/gi) || []
   for (const tag of srcTags) {
+    if (/^<script\b/i.test(tag) && !getAttribute(tag, 'src')) {
+      errors.push('Script inline no permitido (blindaje CSP / anti-XSS): usa siempre un archivo .js externo con src.')
+    }
+
     const src = getAttribute(tag, 'src') || getAttribute(tag, 'href')
     if (!src) continue
 
@@ -151,7 +155,31 @@ export function checkHtmlIntegrity(rawHtml, { allowRealContact = false, fileExis
   return { ok: errors.length === 0, errors }
 }
 
-export function checkCssIntegrity(rawCss) {
+// Resolves a relative CSS url(...) against css/styles.css location ('css/' folder).
+export function resolveCssAssetPath(rawUrl) {
+  const clean = rawUrl
+    .replace(/^['"]|['"]$/g, '')
+    .trim()
+    .split('?')[0]
+    .split('#')[0]
+
+  if (!clean || /^(https?:|data:)/i.test(clean)) return null
+
+  const parts = ('css/' + clean).split('/')
+  const resolved = []
+  for (const part of parts) {
+    if (!part || part === '.') continue
+    if (part === '..') {
+      if (resolved.length === 0) return '../' + part
+      resolved.pop()
+    } else {
+      resolved.push(part)
+    }
+  }
+  return resolved.join('/')
+}
+
+export function checkCssIntegrity(rawCss, { fileExists = () => true } = {}) {
   const errors = []
   const css = stripCssComments(rawCss)
 
@@ -173,6 +201,19 @@ export function checkCssIntegrity(rawCss) {
 
   if (css.includes('referencia-local/')) {
     errors.push('El CSS no debe cargar archivos desde referencia-local/ (privado)')
+  }
+
+  // Verify local url(...) assets (watermarks, background images) exist on disk
+  const urlRe = /url\(\s*([^)]+?)\s*\)/gi
+  let urlMatch
+  while ((urlMatch = urlRe.exec(css)) !== null) {
+    const relPath = resolveCssAssetPath(urlMatch[1])
+    if (relPath === null) continue // external https or inline data URI
+    if (relPath.startsWith('..')) {
+      errors.push(`Ruta CSS url() sale fuera de la raíz del proyecto: ${urlMatch[1]}`)
+    } else if (!fileExists(relPath)) {
+      errors.push(`Recurso local en CSS url() no existe en disco: ${urlMatch[1]} (resuelto como ${relPath})`)
+    }
   }
 
   return { ok: errors.length === 0, errors }
